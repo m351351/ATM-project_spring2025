@@ -1,4 +1,4 @@
-const express = require('express');
+/*const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
 const card = require('../models/card_model');
@@ -51,4 +51,4 @@ function generateAccessToken(card_id) {
   return jwt.sign(card_id, process.env.MY_TOKEN, { expiresIn: '1800s' });
 }
 
-module.exports=router;
+module.exports=router;*/

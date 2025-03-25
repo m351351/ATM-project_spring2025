@@ -13,8 +13,8 @@ var cardaccountRouter = require('./routes/cardaccount');
 var cardRouter = require('./routes/card');
 var transactionRouter = require('./routes/transaction');
 
-var loginRouter = require('./routes/login');
-var jwt = require('jsonwebtoken');
+//var loginRouter = require('./routes/login');
+//var jwt = require('jsonwebtoken');
 
 var app = express();
 
@@ -27,16 +27,16 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.use('/', indexRouter);
-app.use('/login', loginRouter);
+//app.use('/login', loginRouter);
 //suojatut reitit
-app.use(authenticateToken);
+//app.use(authenticateToken);
 app.use('/customer', customerRouter);
 app.use('/account', accountRouter);
 app.use('/cardaccount', cardaccountRouter);
 app.use('/card', cardRouter);
 app.use('/transaction', transactionRouter);
 
-function authenticateToken(req, res, next) {
+/*function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization']
     const token = authHeader && authHeader.split(' ')[1]
 
@@ -51,7 +51,7 @@ function authenticateToken(req, res, next) {
 
       next()
     })
-  }
+  }*/
 
 
 const PORT = process.env.PORT || 3000;
