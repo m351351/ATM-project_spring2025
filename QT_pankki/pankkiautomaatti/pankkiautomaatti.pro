@@ -28,3 +28,8 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+win32: LIBS += -L$$PWD/../../DLL_meri/build/debug/ -lDLL_meri
+
+INCLUDEPATH += $$PWD/../../DLL_meri
+DEPENDPATH += $$PWD/../../DLL_meri

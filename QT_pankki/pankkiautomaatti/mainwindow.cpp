@@ -16,6 +16,11 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::handlePinButton);
 
 
+    qDebug()<<"Olemme juuri ja juuri meri DLL kutsumisen edellä!";
+    ptrDLLmeri = new DLL_meri;
+    qDebug()<<"kutsutaan DLL_merissä olevia funktioita";
+    huuhaa();
+
 
 
 
@@ -24,7 +29,11 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete reader;
+    delete ptrDLLmeri;
+//   delete reader; //jos tämä on käytössä ohjelma crashaa suljettaessa, MIKSI? -meri
+
+
+
 }
 
 void MainWindow::handleCardButton()
