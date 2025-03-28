@@ -6,6 +6,11 @@
 #include "pinui.h"
 #include "dll_meri.h"
 
+#include <QtNetwork>                // http
+#include <QNetworkAccessManager>    // http
+#include <QJsonDocument>            // http
+#include <QMessageBox>              // Include QMessageBox
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -27,11 +32,20 @@ private slots:
     void handlePinNum(QString);
     void handlePinuiTimeOut();
 
+    void on_btnLogin_clicked();
+    void loginSlot(QNetworkReply *reply); // http POST
+
 private:
     Ui::MainWindow *ui;
     Reader * reader;
     PinUi*pinui;
-    DLL_meri *ptrDLLmeri;
+
+    QNetworkAccessManager *manager; // http POST
+    QNetworkReply *reply;           // http POST
+    QByteArray response_data;       // http POST
+
+    QMessageBox objMessageBox;      // Login ErrorBox
+
 
 };
 #endif // MAINWINDOW_H
