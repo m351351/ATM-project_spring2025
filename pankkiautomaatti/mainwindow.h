@@ -1,6 +1,9 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "rfid_dll.h"
+#include "rfidui.h"
+
 #include <QMainWindow>
 #include "reader.h"
 #include "pinui.h"
@@ -44,6 +47,9 @@ private:
     QByteArray response_data;       // http POST
 
     QMessageBox objMessageBox;      // Login ErrorBox
+
+    RFID_DLL * ptrRFID; //kirjasto
+    rfidui * rfid;
 
 
 };

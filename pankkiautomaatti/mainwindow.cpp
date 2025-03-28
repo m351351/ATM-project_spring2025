@@ -18,19 +18,32 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pin, &QPushButton::clicked,
             this, &MainWindow::handlePinButton);
 
+    ptrRFID = new RFID_DLL;
+    rfid = new rfidui(this);
+
+    connect(ptrRFID,&RFID_DLL::sendSignalToExe,
+            this,&MainWindow::handleCardNum);
+
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete reader;
+    //delete reader; tuhoutuu kaksi kertaa tämä hushus
+    delete ptrRFID;
 }
 
 void MainWindow::handleCardButton()
 {
     reader = new Reader(this);
+   /* connect(reader,&Reader::sendCardNum,
+    this,&MainWindow::handleClick); */
+
+
     connect(reader,&Reader::sendCardNum,
             this,&MainWindow::handleCardNum);
+    ptrRFID->test();
+
     //sitte kun RFID muuta osoite
 
     qDebug() <<"Card Button is pressed";
@@ -55,10 +68,12 @@ void MainWindow::handlePinButton()
 
 void MainWindow::handleCardNum(QString s)
 {
-    qDebug()<<"Vastaanotettiin kortin numero";
+    qDebug()<<"Vastaanotettiin RFIDkortin numero";
+    rfid->openPort();
     ui->cardNum->setText(s);
     reader->close();
     delete reader;
+
 }
 
 void MainWindow::handlePinNum(QString s)
