@@ -1,8 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "maininterface.h"
-#include "pinui.h"
-#include "reader.h"
+#include "pinui.h" 
 #include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
@@ -12,8 +11,10 @@ MainWindow::MainWindow(QWidget *parent)
     qDebug()<<"MainWindow aukaistu!!";
 
     ui->setupUi(this);
+
     //connect(lähettäjänosoite, lähettäjänsignaalifunktionosoite,
     // vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
+
     connect(ui->card, &QPushButton::clicked,
             this, &MainWindow::handleCardButton);
 
@@ -23,38 +24,33 @@ MainWindow::MainWindow(QWidget *parent)
     ptrRFID = new RFID_DLL;
     rfid = new rfidui(this);
 
-    connect(ptrRFID,&RFID_DLL::sendSignalToExe,
-            this,&MainWindow::handleCardNum);
-
     connect(rfid,&rfidui::sendSignalToExe,
-            this, &MainWindow::handleSignal);
+            this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
 
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
-    //delete reader; tuhoutuu kaksi kertaa tämä hushus
     delete ptrRFID;
 }
 
 void MainWindow::handleCardButton()
 {
-    reader = new Reader(this);
-   /* connect(reader,&Reader::sendCardNum,
-    this,&MainWindow::handleClick); */
 
 
-    connect(reader,&Reader::sendCardNum,
-            this,&MainWindow::handleCardNum);
-    ptrRFID->test();
+   ptrRFID->test();
+    //rfid->test();
+
 
     //sitte kun RFID muuta osoite
 
     qDebug() <<"Card Button is pressed";
-    //show() mahdollistaa ohjelman suorittamisen muilla funktioilla
-    reader->open(); //ohjelma jatkaa suorittamista
-    //reader-> exec mahdollistaa pysäyttää ohjelmien suorittamisen siihen asti kunnes on jotain tehty
+
+   //reader->open(); //ohjelma jatkaa suorittamista TÄMÄ
+    //reader->show() mahdollistaa ohjelman suorittamisen muilla funktioilla
+    //reader-> exec() mahdollistaa pysäyttää ohjelmien suorittamisen siihen asti kunnes on jotain tehty
+
     qDebug()<<"aukesiko reader";
 }
 
@@ -68,7 +64,7 @@ void MainWindow::handlePinButton()
 
     qDebug() <<"Pin Button is pressed";
     pinui->open();
-     qDebug()<<"aukesiko pinui"; //tehään kaikesta DYNAAMINEN (alustus -> destruktori -> CONNECT MUISTA CONNECT9
+     qDebug()<<"aukesiko pinui"; //tehään kaikesta DYNAAMINEN (alustus -> destruktori -> CONNECT MUISTA CONNECT
 }
 
 void MainWindow::handleCardNum(QString s)
@@ -76,8 +72,6 @@ void MainWindow::handleCardNum(QString s)
     qDebug()<<"Vastaanotettiin RFIDkortin numero";
     rfid->openPort();
     ui->cardNum->setText(s);
-    //reader->close();
-    delete reader;
  // tämä hakee lukijan numeron
 }
 
@@ -104,6 +98,7 @@ void MainWindow::handleSignal(QString st)
     ui->cardNum->setText(st);
     qDebug()<<"Suljen RFID";
     rfid->closePort();
+    rfid->close();
     //tämä hakee kortin numeron ((LUKIJASSA))
 }
 

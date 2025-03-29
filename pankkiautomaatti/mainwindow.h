@@ -5,9 +5,8 @@
 #include "rfidui.h"
 
 #include <QMainWindow>
-#include "reader.h"
 #include "pinui.h"
-#include "dll_meri.h"
+
 
 #include <QtNetwork>                // http
 #include <QNetworkAccessManager>    // http
@@ -41,7 +40,6 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    Reader * reader;
     PinUi*pinui;
 
     QNetworkAccessManager *manager; // http POST
