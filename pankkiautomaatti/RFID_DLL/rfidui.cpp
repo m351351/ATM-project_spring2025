@@ -1,3 +1,4 @@
+
 #include "rfidui.h"
 #include "ui_rfidui.h"
 #include <QDebug>
@@ -10,18 +11,19 @@ rfidui::rfidui(QWidget *parent)
     port = new QSerialPort(this);
     connect(port,&QSerialPort::readyRead,
             this, &rfidui::handleReader);
+    openPort();//TÄMÄ NYT 2107
     show();
 }
 
 rfidui::~rfidui()
 {
     delete ui;
-    delete info;
+    //delete info; TÄMÄ LAITETTU KOMMENTIKSI 2109
 }
 
 bool rfidui::openPort()
 {
-    qDebug()<<"openPort funktiossa";
+    qDebug()<<"openPort funktiossa AAAAAAAAAAAAAAAAAAAAAAAAAAa";
 
     const auto serialPortInfos = QSerialPortInfo::availablePorts();
 
@@ -30,29 +32,15 @@ bool rfidui::openPort()
     for (const QSerialPortInfo &portInfo : serialPortInfos) {
 
 
-        qDebug() << "poopoo";
-        /*<< "Port:" << portInfo.portName() << "\n"
-                 << "Location:" << portInfo.systemLocation() << "\n"
-                 << "Description:" << portInfo.description() << "\n"
-                 << "Manufacturer:" << portInfo.manufacturer() << "\n"
-                 << "Serial number:" << portInfo.serialNumber() << "\n"
-                 << "Vendor Identifier:"
-                 << (portInfo.hasVendorIdentifier()
-                         ? QByteArray::number(portInfo.vendorIdentifier(), 16)
-                         : QByteArray()) << "\n"
-                 << "Product Identifier:"
-                 << (portInfo.hasProductIdentifier()
-                         ? QByteArray::number(portInfo.productIdentifier(), 16)
-                         : QByteArray());
-        lastSerialNumber = portInfo.serialNumber();
-    qDebug()<<"openPortpoopoo funktiossa"; */
+        qDebug() << "bool-funktiossa rfidui:ssaBBBBBBBBBBBBBBBBBBBBBBBBBBB";
+
 
         if(portInfo.manufacturer() == "Microsoft") {
             port->setPortName(portInfo.portName());
         }
     }
     if(port->portName() == "") {
-        qDebug()<<"RFID kortinlukijaa ei löydy";
+        qDebug()<<"RFID kortinlukijaa ei löydyCCCCCCCCCCCCCCCCCCCCCCCCC";
         return false;
     } if(port->open(QIODeviceBase::ReadOnly)==false) {
         qDebug()<<"Portti aukea poopoo";
@@ -60,6 +48,7 @@ bool rfidui::openPort()
     }
     qDebug()<<"PORTIT AUKEAVAT";
     return true;
+
 }
 
 void rfidui::closePort()
@@ -71,6 +60,7 @@ void rfidui::closePort()
 void rfidui::handleReader()
 {
     qDebug()<<"Kortti lukijassa luetaan numero: ";
+
     QByteArray byteArray = port->readAll(); //QByteArray byteArray = port->readAll().trimmed();
     QString str = QString::fromUtf8(byteArray);
     str = str.sliced(3,11); // https://doc.qt.io/qt-6/qstring.html#sliced

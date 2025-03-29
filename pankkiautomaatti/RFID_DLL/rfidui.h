@@ -24,7 +24,7 @@ signals:
     void sendSignalToExe(QString);
 
 private slots:
-    void handleReader();
+   void handleReader();
 
 private:
     Ui::rfidui *ui;

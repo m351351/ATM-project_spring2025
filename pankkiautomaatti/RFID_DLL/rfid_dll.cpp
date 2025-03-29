@@ -4,7 +4,8 @@
 RFID_DLL::RFID_DLL(QObject * parent) : QObject(parent) {
 
     qDebug()<<"RFID DLL komponentti luotu";
-    port = new QSerialPort;
+    port = new QSerialPort;   
+
 }
 
 RFID_DLL::~RFID_DLL()
@@ -37,9 +38,9 @@ void RFID_DLL::test()
         lastSerialNumber = portInfo.serialNumber();
 
     }
-
+    qDebug()<<"lähetetään signaalia EXEEEEEEEEEEEEEEN";
     emit sendSignalToExe(lastSerialNumber);
 
-
+ //rfid->openPort();//TÄMÄ LISÄTTY
 }
 

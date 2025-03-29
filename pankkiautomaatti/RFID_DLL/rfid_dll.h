@@ -13,12 +13,17 @@ public:
     RFID_DLL(QObject * parent = nullptr);
     ~RFID_DLL();
 
+     bool openPort();
+
     void test();
     QSerialPort * port;
 
 signals:
      void sendSignalToExe(QString);
 
+
+ private slots:
+     void handleReader();
 };
 
 //kari poisti tän + rfid_dll.cpp luennolla

@@ -1,12 +1,9 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
 #include "rfid_dll.h"
 #include "rfidui.h"
-
 #include <QMainWindow>
 #include "pinui.h"
-
 
 #include <QtNetwork>                // http
 #include <QNetworkAccessManager>    // http
@@ -30,7 +27,7 @@ public:
 private slots:
     void handleCardButton();
     void handlePinButton();
-    void handleCardNum(QString);
+    void handleCardNum();//QString poistettu sulkujen sisältä
     void handlePinNum(QString);
     void handlePinuiTimeOut();
     void handleSignal(QString); //ehkä sama asia kuin cardnum
