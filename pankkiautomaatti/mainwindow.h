@@ -33,6 +33,7 @@ private slots:
     void handleCardNum(QString);
     void handlePinNum(QString);
     void handlePinuiTimeOut();
+    void handleSignal(QString); //ehkä sama asia kuin cardnum
 
     void on_btnLogin_clicked();
     void loginSlot(QNetworkReply *reply); // http POST

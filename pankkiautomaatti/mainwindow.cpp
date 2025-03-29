@@ -9,6 +9,8 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
+    qDebug()<<"MainWindow aukaistu!!";
+
     ui->setupUi(this);
     //connect(lähettäjänosoite, lähettäjänsignaalifunktionosoite,
     // vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
@@ -23,6 +25,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(ptrRFID,&RFID_DLL::sendSignalToExe,
             this,&MainWindow::handleCardNum);
+
+    connect(rfid,&rfidui::sendSignalToExe,
+            this, &MainWindow::handleSignal);
 
 }
 
@@ -71,9 +76,9 @@ void MainWindow::handleCardNum(QString s)
     qDebug()<<"Vastaanotettiin RFIDkortin numero";
     rfid->openPort();
     ui->cardNum->setText(s);
-    reader->close();
+    //reader->close();
     delete reader;
-
+ // tämä hakee lukijan numeron
 }
 
 void MainWindow::handlePinNum(QString s)
@@ -91,6 +96,15 @@ void MainWindow::handlePinuiTimeOut()
     qDebug()<<"Vastaanotettiin pinUI TIMEOUT ";
     pinui->close();
     delete pinui;
+}
+
+void MainWindow::handleSignal(QString st)
+{
+    qDebug()<<"sain viestin rfid";
+    ui->cardNum->setText(st);
+    qDebug()<<"Suljen RFID";
+    rfid->closePort();
+    //tämä hakee kortin numeron ((LUKIJASSA))
 }
 
 void MainWindow::on_btnLogin_clicked()

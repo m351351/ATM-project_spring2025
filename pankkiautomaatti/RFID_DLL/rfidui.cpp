@@ -31,7 +31,7 @@ bool rfidui::openPort()
 
 
         qDebug() << "poopoo";
-                 /*<< "Port:" << portInfo.portName() << "\n"
+        /*<< "Port:" << portInfo.portName() << "\n"
                  << "Location:" << portInfo.systemLocation() << "\n"
                  << "Description:" << portInfo.description() << "\n"
                  << "Manufacturer:" << portInfo.manufacturer() << "\n"
@@ -45,13 +45,14 @@ bool rfidui::openPort()
                          ? QByteArray::number(portInfo.productIdentifier(), 16)
                          : QByteArray());
         lastSerialNumber = portInfo.serialNumber();
-    qDebug()<<"openPort funktiossa"; */
-        if(portInfo.manufacturer() == "Olimex Ltd.") {
-        port->setPortName(portInfo.portName());
-}
-}
+    qDebug()<<"openPortpoopoo funktiossa"; */
+
+        if(portInfo.manufacturer() == "Microsoft") {
+            port->setPortName(portInfo.portName());
+        }
+    }
     if(port->portName() == "") {
-    qDebug()<<"RFID kortinlukijaa ei löydy";
+        qDebug()<<"RFID kortinlukijaa ei löydy";
         return false;
     } if(port->open(QIODeviceBase::ReadOnly)==false) {
         qDebug()<<"Portti aukea poopoo";
@@ -69,6 +70,10 @@ void rfidui::closePort()
 
 void rfidui::handleReader()
 {
-    qDebug()<<"Kortti lukijassa luetaan numero: poopoo";
-    emit sendSignalToExe("1223345pppp");
+    qDebug()<<"Kortti lukijassa luetaan numero: ";
+    QByteArray byteArray = port->readAll(); //QByteArray byteArray = port->readAll().trimmed();
+    QString str = QString::fromUtf8(byteArray);
+    str = str.sliced(3,11); // https://doc.qt.io/qt-6/qstring.html#sliced
+    //QString str = byteArray.toHex().toUpper();
+    emit sendSignalToExe(str);
 }

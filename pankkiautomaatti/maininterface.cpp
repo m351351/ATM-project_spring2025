@@ -5,6 +5,7 @@ MainInterface::MainInterface(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::MainInterface)
 {
+    qDebug()<<"MainInterFace aukaistu!!!";
     ui->setupUi(this);
 }
 
