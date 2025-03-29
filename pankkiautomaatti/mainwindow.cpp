@@ -9,6 +9,8 @@ MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
+    qDebug()<<"MainWindow aukaistu!!";
+
     ui->setupUi(this);
     //connect(lähettäjänosoite, lähettäjänsignaalifunktionosoite,
     // vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
@@ -18,23 +20,35 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pin, &QPushButton::clicked,
             this, &MainWindow::handlePinButton);
 
+    ptrRFID = new RFID_DLL;
+    rfid = new rfidui(this);
+
+    connect(ptrRFID,&RFID_DLL::sendSignalToExe,
+            this,&MainWindow::handleCardNum);
+
+    connect(rfid,&rfidui::sendSignalToExe,
+            this, &MainWindow::handleSignal);
+
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete ptrDLLmeri;
-//   delete reader; //jos tämä on käytössä ohjelma crashaa suljettaessa, MIKSI? -meri
-
-
-
+    //delete reader; tuhoutuu kaksi kertaa tämä hushus
+    delete ptrRFID;
 }
 
 void MainWindow::handleCardButton()
 {
     reader = new Reader(this);
+   /* connect(reader,&Reader::sendCardNum,
+    this,&MainWindow::handleClick); */
+
+
     connect(reader,&Reader::sendCardNum,
             this,&MainWindow::handleCardNum);
+    ptrRFID->test();
+
     //sitte kun RFID muuta osoite
 
     qDebug() <<"Card Button is pressed";
@@ -59,10 +73,12 @@ void MainWindow::handlePinButton()
 
 void MainWindow::handleCardNum(QString s)
 {
-    qDebug()<<"Vastaanotettiin kortin numero";
+    qDebug()<<"Vastaanotettiin RFIDkortin numero";
+    rfid->openPort();
     ui->cardNum->setText(s);
-    reader->close();
+    //reader->close();
     delete reader;
+ // tämä hakee lukijan numeron
 }
 
 void MainWindow::handlePinNum(QString s)
@@ -80,6 +96,15 @@ void MainWindow::handlePinuiTimeOut()
     qDebug()<<"Vastaanotettiin pinUI TIMEOUT ";
     pinui->close();
     delete pinui;
+}
+
+void MainWindow::handleSignal(QString st)
+{
+    qDebug()<<"sain viestin rfid";
+    ui->cardNum->setText(st);
+    qDebug()<<"Suljen RFID";
+    rfid->closePort();
+    //tämä hakee kortin numeron ((LUKIJASSA))
 }
 
 void MainWindow::on_btnLogin_clicked()

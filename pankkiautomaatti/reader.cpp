@@ -23,8 +23,8 @@ Reader::~Reader()
 void Reader::handleCardNum()
 {
 //tähän pitää tehdä constructori
-    qDebug()<<"Readerin slot funktiossa";
+   /* qDebug()<<"Readerin slot funktiossa";
 QString number = ui->cardNumLineEdit->text(); //tämä noutaa tiedon
-    emit sendCardNum(number); //tämä lähettää tiedon muuttujaan
+    emit sendCardNum(number); //tämä lähettää tiedon muuttujaan*/
 }
 

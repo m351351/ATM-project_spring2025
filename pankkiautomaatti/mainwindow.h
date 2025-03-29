@@ -1,6 +1,9 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "rfid_dll.h"
+#include "rfidui.h"
+
 #include <QMainWindow>
 #include "reader.h"
 #include "pinui.h"
@@ -31,6 +34,7 @@ private slots:
     void handleCardNum(QString);
     void handlePinNum(QString);
     void handlePinuiTimeOut();
+    void handleSignal(QString); //ehkä sama asia kuin cardnum
 
     void on_btnLogin_clicked();
     void loginSlot(QNetworkReply *reply); // http POST
@@ -45,6 +49,9 @@ private:
     QByteArray response_data;       // http POST
 
     QMessageBox objMessageBox;      // Login ErrorBox
+
+    RFID_DLL * ptrRFID; //kirjasto
+    rfidui * rfid;
 
 
 };
