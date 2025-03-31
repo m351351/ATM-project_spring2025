@@ -25,15 +25,17 @@ public:
     ~MainWindow();
 
 private slots:
-    void handleCardButton();
+    //void handleCardButton(); TURHAAAAA -meri 290325-2200
     void handlePinButton();
-    void handleCardNum();//QString poistettu sulkujen sisältä
+    //void handleCardNum();//QString poistettu sulkujen sisältä. Okei this is useless... Meri 290325-2158. Mun puolesta voi poistaa varmaan kaikki handleCardNum systeemit koodista.
     void handlePinNum(QString);
     void handlePinuiTimeOut();
     void handleSignal(QString); //ehkä sama asia kuin cardnum
 
     void on_btnLogin_clicked();
     void loginSlot(QNetworkReply *reply); // http POST
+
+    void on_changeCard_clicked();
 
 private:
     Ui::MainWindow *ui;

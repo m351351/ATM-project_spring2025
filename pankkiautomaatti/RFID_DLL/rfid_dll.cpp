@@ -4,23 +4,27 @@
 RFID_DLL::RFID_DLL(QObject * parent) : QObject(parent) {
 
     qDebug()<<"RFID DLL komponentti luotu";
-    port = new QSerialPort;   
+   // port = new QSerialPort;
 
 }
 
 RFID_DLL::~RFID_DLL()
 {
     qDebug()<<"RFID DLL komponentti TUHOTTU!!";
+
 }
 
-void RFID_DLL::test()
+
+
+/* void RFID_DLL::test()
 {
     qDebug()<<"RFID dll test funktio";
-    const auto serialPortInfos = QSerialPortInfo::availablePorts();
+   const auto serialPortInfos = QSerialPortInfo::availablePorts();
 
     QString lastSerialNumber;
 
     for (const QSerialPortInfo &portInfo : serialPortInfos) {
+        qDebug()<<"rfid_dll.cpp funktossa OOOOOOOOOOOOOOOO";
         qDebug() << "\n"
                  << "Port:" << portInfo.portName() << "\n"
                  << "Location:" << portInfo.systemLocation() << "\n"
@@ -40,7 +44,7 @@ void RFID_DLL::test()
     }
     qDebug()<<"lähetetään signaalia EXEEEEEEEEEEEEEEN";
     emit sendSignalToExe(lastSerialNumber);
+ //rfid->openPort();
+}*/ //MERI POISTI TÄMÄN KÄYTÖSTÄ 310325-1306 syy: löytyy rfidui.cpp:stä
 
- //rfid->openPort();//TÄMÄ LISÄTTY
-}
 

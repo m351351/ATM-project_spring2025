@@ -11,14 +11,15 @@ rfidui::rfidui(QWidget *parent)
     port = new QSerialPort(this);
     connect(port,&QSerialPort::readyRead,
             this, &rfidui::handleReader);
-    openPort();//TÄMÄ NYT 2107
+
+    openPort();
     show();
 }
 
 rfidui::~rfidui()
 {
     delete ui;
-    //delete info; TÄMÄ LAITETTU KOMMENTIKSI 2109
+    delete info;
 }
 
 bool rfidui::openPort()
@@ -29,16 +30,22 @@ bool rfidui::openPort()
 
     port->setPortName("");
 
+
+
     for (const QSerialPortInfo &portInfo : serialPortInfos) {
 
 
         qDebug() << "bool-funktiossa rfidui:ssaBBBBBBBBBBBBBBBBBBBBBBBBBBB";
+
+        /*meri huomauttaa: Kokeilin ajaa kaikenlaiset pysäytykset jotta tää ei tulostuis kahdesti ja kun siinä onnistuin, mikään ei enää toiminut. Kuuluuko tämän sitten pyörähtää kaksi kertaa että kaikki toimii?? Jätin näin enkä kadu asiaa enempää*/
 
 
         if(portInfo.manufacturer() == "Microsoft") {
             port->setPortName(portInfo.portName());
         }
     }
+
+
     if(port->portName() == "") {
         qDebug()<<"RFID kortinlukijaa ei löydyCCCCCCCCCCCCCCCCCCCCCCCCC";
         return false;
@@ -46,6 +53,7 @@ bool rfidui::openPort()
         qDebug()<<"Portti aukea poopoo";
         return false;
     }
+
     qDebug()<<"PORTIT AUKEAVAT";
     return true;
 
@@ -53,8 +61,8 @@ bool rfidui::openPort()
 
 void rfidui::closePort()
 {
-    qDebug()<<"closePort funktiossa";
-    port->close();
+    qDebug()<<"closePort funktiossa (rfidui.cpp)";
+    //port->close();
 }
 
 void rfidui::handleReader()

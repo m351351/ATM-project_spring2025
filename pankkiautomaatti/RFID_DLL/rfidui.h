@@ -23,8 +23,11 @@ public:
 signals:
     void sendSignalToExe(QString);
 
+
 private slots:
    void handleReader();
+
+
 
 private:
     Ui::rfidui *ui;

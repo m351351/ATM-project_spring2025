@@ -74,6 +74,13 @@
       </property>
      </widget>
     </item>
+    <item>
+     <widget class="QPushButton" name="changeCard">
+      <property name="text">
+       <string>Change card</string>
+      </property>
+     </widget>
+    </item>
    </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">

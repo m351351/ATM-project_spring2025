@@ -27,7 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
     rfid = new rfidui(this);
 
     /*connect(ptrRFID,&RFID_DLL::sendSignalToExe,
-            this,&MainWindow::handleCardNum); //Tämä lennättää signaalin lukulaitteesta*/ //TÄMÄ NYT 2104
+            this,&MainWindow::handleCardNum); //Tämä lennättää signaalin lukulaitteesta*/ //TÄMÄ NYT 290325-2104 meri otti pois käytöstä. Katotaanko tarviiko enää tulevaisuudessa vai heitetäänkö pois
 
     connect(rfid,&rfidui::sendSignalToExe,
             this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
@@ -38,10 +38,10 @@ MainWindow::~MainWindow()
 {
     delete ui;
     delete ptrRFID;
-    delete rfid; //TÄMÄ NYT 2105
+    delete rfid;
 }
 
-void MainWindow::handleCardButton()
+/*void MainWindow::handleCardButton()
 {
 
     ptrRFID->test();
@@ -56,7 +56,8 @@ void MainWindow::handleCardButton()
     //reader->show() mahdollistaa ohjelman suorittamisen muilla funktioilla
     //reader-> exec() mahdollistaa pysäyttää ohjelmien suorittamisen siihen asti kunnes on jotain tehty
 
-}
+}*/ // TURHA!!! -meri 290325-2200
+
 
 void MainWindow::handlePinButton()
 {
@@ -71,13 +72,13 @@ void MainWindow::handlePinButton()
     qDebug()<<"aukesiko pinui"; //tehään kaikesta DYNAAMINEN (alustus -> destruktori -> CONNECT MUISTA CONNECT
 }
 
-void MainWindow::handleCardNum()//QString s poistettu suluista
+/*void MainWindow::handleCardNum()//QString s poistettu suluista
 {
     qDebug()<<"Vastaanotettiin RFIDkortinlukijan numeroDDDDDDDDDDDDDDDDDDDDDDDD";
     rfid->openPort();
     //ui->cardNum->setText(s); laitettu kommentiksi kun qstring poistettiin
     // tämä hakee lukijan numeron
-}
+}*/ // TÄMÄ 2157
 
 void MainWindow::handlePinNum(QString s)
 {
@@ -99,11 +100,16 @@ void MainWindow::handlePinuiTimeOut()
 void MainWindow::handleSignal(QString st)
 {
 
+
+    connect(rfid,&rfidui::sendSignalToExe,
+            this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
+
     qDebug()<<"sain viestin rfid";
     ui->cardNum->setText(st);
     qDebug()<<"Suljen RFID";
     rfid->closePort();
     rfid->close();
+
     //tämä hakee kortin numeron ((LUKIJASSA))
 }
 
@@ -113,7 +119,7 @@ void MainWindow::handleSignal(QString st)
 
 
 
-
+// tässä vaan hulluna väliä jotta meri osaa lukea... Rullaa vain alas päin
 
 
 
@@ -184,3 +190,11 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         }
     }
 }
+
+void MainWindow::on_changeCard_clicked()
+{
+    rfid->openPort();
+    rfid->show();
+
+}
+
