@@ -33,7 +33,7 @@ private slots:
     void handleSignal(QString); //ehkä sama asia kuin cardnum
 
     void on_btnLogin_clicked();
-    void loginSlot(QNetworkReply *reply); // http POST
+    void loginSlot(QNetworkReply *response); // http POST
 
     void on_changeCard_clicked();
 
@@ -46,10 +46,13 @@ private:
     QByteArray response_data;       // http POST
 
     QMessageBox objMessageBox;      // Login ErrorBox
+    int remainingAttempts = 3;      // Attempts variable, initialized at 3
 
     RFID_DLL * ptrRFID; //kirjasto
     rfidui * rfid;
 
 
+    void handleLoginError(const QString &message);
+    void updateAttemptsDisplay();
 };
 #endif // MAINWINDOW_H

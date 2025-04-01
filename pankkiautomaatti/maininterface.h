@@ -1,7 +1,8 @@
 #ifndef MAININTERFACE_H
 #define MAININTERFACE_H
-
 #include <QDialog>
+#include <QNetworkAccessManager>
+#include <QMessageBox>
 
 namespace Ui {
 class MainInterface;
@@ -15,14 +16,33 @@ public:
     explicit MainInterface(QWidget *parent = nullptr);
     ~MainInterface();
 
-    void setWebToken(const QByteArray &token);
+    void setWebToken(const QByteArray &newWebtoken);
+    void setCardNum(const QString &newCardNum);
+
 
 private slots:
-    void on_dataBtn_clicked();
+    void handleBalanceBtn();
+    void getBalanceSlot(QNetworkReply *reply);
+
+    void handleTransactionsBtn();
+
+    void handleDepositBtn();
+    void addDeposit(QNetworkReply *reply);
+
+
+    void handleWithdrawBtn();
+    void handleTransferBtn();
+    void handleLogOutBtn();
 
 private:
     Ui::MainInterface *ui;
     QByteArray webToken;
-};
+    QString cardNum;
+
+    QNetworkAccessManager *manager;
+    QNetworkReply *reply;
+    QByteArray response_data;
+    QMessageBox objMessageBox;
+    };
 
 #endif // MAININTERFACE_H
