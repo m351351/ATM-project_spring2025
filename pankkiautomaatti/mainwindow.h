@@ -4,6 +4,7 @@
 #include "rfidui.h"
 #include <QMainWindow>
 #include "pinui.h"
+#include "maininterface.h"
 
 #include <QtNetwork>                // http
 #include <QNetworkAccessManager>    // http
@@ -24,6 +25,7 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+
 private slots:
     //void handleCardButton(); TURHAAAAA -meri 290325-2200
     void handlePinButton();
@@ -40,6 +42,7 @@ private slots:
 private:
     Ui::MainWindow *ui;
     PinUi*pinui;
+    MainInterface *logout;
 
     QNetworkAccessManager *manager; // http POST
     QNetworkReply *reply;           // http POST

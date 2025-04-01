@@ -25,6 +25,7 @@ private slots:
     void getBalanceSlot(QNetworkReply *reply);
 
     void handleTransactionsBtn();
+    void getTransactions(QNetworkReply *reply);
 
     void handleDepositBtn();
     void addDeposit(QNetworkReply *reply);
@@ -34,6 +35,7 @@ private slots:
     void addWithdraw(QNetworkReply *reply);
 
     void handleTransferBtn();
+
     void handleLogOutBtn();
 
     void on_dataBtn_clicked();
@@ -42,6 +44,7 @@ private:
     Ui::MainInterface *ui;
     QByteArray webToken;
     QString cardNum;
+    QString pinNum;
 
     QNetworkAccessManager *manager;
     QNetworkReply *reply;

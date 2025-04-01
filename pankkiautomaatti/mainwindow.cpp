@@ -14,6 +14,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     ui->setupUi(this);
 
+    logout = new MainInterface(this);
+
     //connect(lähettäjänosoite, lähettäjänsignaalifunktionosoite,
     // vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
 
@@ -39,6 +41,8 @@ MainWindow::MainWindow(QWidget *parent)
 
    connect(ui->pin, &QPushButton::clicked,         // Pin button connection
             this, &MainWindow::handlePinButton); //tämä kahdesti, meri otti pois käytöstä mergen yhteydessä
+
+
 }
 
 MainWindow::~MainWindow()
@@ -48,7 +52,9 @@ MainWindow::~MainWindow()
     delete rfid;
 }
 
-/*void MainWindow::handleCardButton()
+
+
+void MainWindow::handleCardButton()
 {
 
     ptrRFID->test();
@@ -63,7 +69,7 @@ MainWindow::~MainWindow()
     //reader->show() mahdollistaa ohjelman suorittamisen muilla funktioilla
     //reader-> exec() mahdollistaa pysäyttää ohjelmien suorittamisen siihen asti kunnes on jotain tehty
 
-}*/ // TURHA!!! -meri 290325-2200
+}/* // TURHA!!! -meri 290325-2200
 
     /*reader = new Reader(this);
     connect(reader,&Reader::sendCardNum,
@@ -213,6 +219,10 @@ void MainWindow::loginSlot(QNetworkReply *reply)
     objMainInterface->setWebToken(token);
     objMainInterface->open(); // Should i use show, open or exec (?)
     // this->hide();
+
+    ui->cardNum->clear();
+    ui->pinNum->clear();
+    ui->attemptsLeft->clear();
 
     reply->deleteLater();
     manager->deleteLater();
