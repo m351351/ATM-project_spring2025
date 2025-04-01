@@ -28,17 +28,9 @@ FORMS += \
     mainwindow.ui \
     pinui.ui
 
-# Default rules for deployment.
-qnx: target.path = /tmp/$${TARGET}/bin
-else: unix:!android: target.path = /opt/$${TARGET}/bin
-!isEmpty(target.path): INSTALLS += target
 
-win32: LIBS += -L$$PWD/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/debug/ -lRFID_DLL
 
-INCLUDEPATH += $$PWD/RFID_DLL
-DEPENDPATH += $$PWD/RFID_DLL
-
-macx|win32: LIBS += -L$$PWD/RFID_DLL/build/debug/ -lRFID_DLL
+win32: LIBS += -L$$PWD/RFID_DLL/build/debug/ -lRFID_DLL
 
 INCLUDEPATH += $$PWD/RFID_DLL
 DEPENDPATH += $$PWD/RFID_DLL

@@ -25,7 +25,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ui->pin, &QPushButton::clicked,
             this, &MainWindow::handlePinButton);
 
-    ptrRFID = new RFID_DLL;
+    //ptrRFID = new RFID_DLL;
     rfid = new rfidui(this);
 
     /*connect(ptrRFID,&RFID_DLL::sendSignalToExe,
@@ -48,13 +48,13 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete ptrRFID;
+    //delete ptrRFID;
     delete rfid;
 }
 
 
 
-void MainWindow::handleCardButton()
+/*void MainWindow::handleCardButton()
 {
 
     ptrRFID->test();
@@ -69,7 +69,7 @@ void MainWindow::handleCardButton()
     //reader->show() mahdollistaa ohjelman suorittamisen muilla funktioilla
     //reader-> exec() mahdollistaa pysäyttää ohjelmien suorittamisen siihen asti kunnes on jotain tehty
 
-}/* // TURHA!!! -meri 290325-2200
+}*/ // TURHA!!! -meri 290325-2200
 
     /*reader = new Reader(this);
     connect(reader,&Reader::sendCardNum,

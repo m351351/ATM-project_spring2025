@@ -22,8 +22,6 @@ signals:
      void sendSignalToExe(QString);
 
 
- private slots:
-     void handleReader();
 };
 
 //kari poisti tän + rfid_dll.cpp luennolla
