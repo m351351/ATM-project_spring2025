@@ -41,7 +41,7 @@ MainInterface::~MainInterface()
 void MainInterface::on_dataBtn_clicked()
 {
 qDebug()<<"onDataButtonia klikkailtu";
-
+}
 
 void MainInterface::setWebToken(const QByteArray &newWebtoken)
 {

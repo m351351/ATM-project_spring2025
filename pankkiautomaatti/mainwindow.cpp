@@ -32,11 +32,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(rfid,&rfidui::sendSignalToExe,
             this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
 
+
     //        vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
-    connect(ui->card, &QPushButton::clicked,        // Card button connection
-            this, &MainWindow::handleCardButton);
-   // connect(ui->pin, &QPushButton::clicked,         // Pin button connection
-     //       this, &MainWindow::handlePinButton); //tämä kahdesti, meri otti pois käytöstä mergen yhteydessä
+  //  connect(ui->card, &QPushButton::clicked,        // Card button connection
+    //        this, &MainWindow::handleCardButton);
+
+   connect(ui->pin, &QPushButton::clicked,         // Pin button connection
+            this, &MainWindow::handlePinButton); //tämä kahdesti, meri otti pois käytöstä mergen yhteydessä
 }
 
 MainWindow::~MainWindow()
@@ -63,7 +65,7 @@ MainWindow::~MainWindow()
 
 }*/ // TURHA!!! -meri 290325-2200
 
-    reader = new Reader(this);
+    /*reader = new Reader(this);
     connect(reader,&Reader::sendCardNum,
             this,&MainWindow::handleCardNum);
     //sitte kun RFID muuta osoite (?)
@@ -71,7 +73,7 @@ MainWindow::~MainWindow()
     qDebug() <<"Card Button is pressed";
     reader->open();
     qDebug()<<"aukesiko reader";
-}
+}*/
 
 void MainWindow::handlePinButton()
 {
