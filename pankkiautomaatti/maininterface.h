@@ -1,6 +1,7 @@
 #ifndef MAININTERFACE_H
 #define MAININTERFACE_H
 #include <QDialog>
+#include "barbiesong.h"
 #include <QNetworkAccessManager>
 #include <QMessageBox>
 
@@ -38,11 +39,11 @@ private slots:
 
     void handleLogOutBtn();
 
-    //void on_dataBtn_clicked();
 
 private:
     Ui::MainInterface *ui;
     QByteArray webToken;
+
     QString cardNum;
     QString pinNum;
 
