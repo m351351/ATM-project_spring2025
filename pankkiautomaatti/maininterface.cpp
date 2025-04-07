@@ -70,7 +70,8 @@ void MainInterface::handleBalanceBtn()
 
     manager = new QNetworkAccessManager(this);
 
-    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::getBalanceSlot);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::getBalanceSlot);
 
     reply = manager->get(request);
 }
@@ -107,7 +108,8 @@ void MainInterface::handleTransactionsBtn()
 
     manager = new QNetworkAccessManager(this);
 
-    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::getTransactions);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::getTransactions);
 
     reply = manager->get(request);
 }
@@ -161,11 +163,12 @@ void MainInterface::handleDepositBtn()
         10000, // max value
         2,     // decimals
         &ok
-    );
+        );
 
     // If user pressed OK
     if (ok)
     {
+
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
         jsonObj.insert("amount", amount);
@@ -178,7 +181,8 @@ void MainInterface::handleDepositBtn()
         request.setRawHeader("Authorization", myToken);
 
         manager = new QNetworkAccessManager(this);
-        connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::addDeposit);
+        connect(manager, &QNetworkAccessManager::finished,
+                this, &MainInterface::addDeposit);
 
         reply = manager->post(request, QJsonDocument(jsonObj).toJson());
     }
@@ -190,6 +194,7 @@ void MainInterface::handleDepositBtn()
 
 void MainInterface::addDeposit(QNetworkReply *reply)
 {
+
     response_data = reply->readAll();
     qDebug() << response_data;
 
@@ -273,10 +278,104 @@ void MainInterface::addWithdraw(QNetworkReply *reply)
     manager->deleteLater();
 }
 
+
+
+
+
+
+
+
+
 void MainInterface::handleTransferBtn()
 {
-    qDebug() << "Transfer button clicked.";
+    bool ok;
+    int account  = QInputDialog::getInt(
+        this,
+        tr("Enter Account Number"),
+        tr("Account number:"), 0, 0, 100, 1, &ok);
+    if (ok)
+        //integerLabel->setText(tr("%1%").arg(account));
+
+        // https://doc.qt.io/qt-6/qinputdialog.html#getInt
+
+
+        double amount = QInputDialog::getDouble(
+            this,
+            "Enter Deposit Amount",
+            "Amount (€):",
+            0,     // default value
+            0,     // min value
+            10000, // max value
+            2,     // decimals
+            &ok
+            );
+
+
+
+    // If user pressed OK
+    if (ok)
+    {
+
+        QJsonObject jsonObj;
+        jsonObj.insert("rfid_code", cardNum);
+        // jsonObj.insert("amount", amount);
+
+        QString site_url = "http://localhost:3000/transfer";
+        /*
+----------------------------------------
+yläpuolella olevalle riville pitää deposit tilalle laittaa esim transfer ja tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu
+________________________________________
+*/
+        QNetworkRequest request(site_url);
+        request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+        QByteArray myToken = webToken;
+        request.setRawHeader("Authorization", myToken);
+
+        manager = new QNetworkAccessManager(this);
+        connect(manager, &QNetworkAccessManager::finished,
+                this, &MainInterface::addTransfer);
+        /*
+----------------------------------------
+yläpuolella olevalle riville pitää addDeopsit tilalle laittaa jotain transferiin liittyvää
+________________________________________
+*/
+        reply = manager->post(request, QJsonDocument(jsonObj).toJson());
+    }
+    else
+    {
+        qDebug() << "User canceled transfer.";
+    }
 }
+
+/*
+----------------------------------------
+seuraava on vielä vähän vaiheessa...
+________________________________________
+*/
+
+void MainInterface::addTransfer(QNetworkReply *reply)
+{
+
+    response_data = reply->readAll();
+    qDebug() << response_data;
+
+    QJsonDocument doc = QJsonDocument::fromJson(response_data);
+    QString message = doc.object().value("message").toString();
+
+    QMessageBox::information(this, "Transfer Status", message);
+
+    reply->deleteLater();
+    manager->deleteLater();
+}
+
+
+
+
+
+
+
+
 
 void MainInterface::handleLogOutBtn()
 {
@@ -284,6 +383,8 @@ void MainInterface::handleLogOutBtn()
 
     close();
 }
+
+
 
 
 

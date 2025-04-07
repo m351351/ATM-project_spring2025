@@ -40,6 +40,8 @@ private slots:
     void handleLogOutBtn();
 
 
+    void on_transferBtn_clicked();
+
 private:
     Ui::MainInterface *ui;
     QByteArray webToken;
