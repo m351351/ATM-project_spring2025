@@ -241,10 +241,10 @@ void MainWindow::updateAttemptsDisplay()
     ui->attemptsLeft->setText(QString::number(remainingAttempts));
 }
 
-void MainWindow::on_changeCard_clicked()
+/*void MainWindow::on_changeCard_clicked()
 {
     rfid->openPort();
     rfid->show();
 
-}
+}*/ //Tämä poistunut käytöstä viime viikon aikana -meri 070425-1106
 

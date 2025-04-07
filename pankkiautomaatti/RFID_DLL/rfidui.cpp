@@ -1,4 +1,3 @@
-
 #include "rfidui.h"
 #include "ui_rfidui.h"
 #include <QDebug>

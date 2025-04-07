@@ -28,9 +28,8 @@ unix {
 
 FORMS += \
     rfidui.ui
-<<<<<<< HEAD
-=======
+
 
 RESOURCES += \
     loginscreenATM.qrc
->>>>>>> main
+

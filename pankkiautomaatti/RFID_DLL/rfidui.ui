@@ -6,12 +6,6 @@
    <rect>
     <x>0</x>
     <y>0</y>
-<<<<<<< HEAD
-    <width>400</width>
-    <height>300</height>
-   </rect>
-  </property>
-=======
     <width>459</width>
     <height>419</height>
    </rect>
@@ -22,22 +16,12 @@
     <height>419</height>
    </size>
   </property>
->>>>>>> main
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <widget class="QLabel" name="label">
-<<<<<<< HEAD
-     <property name="font">
-      <font>
-       <pointsize>48</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>INSERT CARD</string>
-=======
      <property name="maximumSize">
       <size>
        <width>441</width>
@@ -52,18 +36,13 @@
      </property>
      <property name="scaledContents">
       <bool>true</bool>
->>>>>>> main
      </property>
     </widget>
    </item>
   </layout>
  </widget>
-<<<<<<< HEAD
- <resources/>
-=======
  <resources>
   <include location="loginscreenATM.qrc"/>
  </resources>
->>>>>>> main
  <connections/>
 </ui>

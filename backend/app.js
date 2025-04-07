@@ -62,12 +62,12 @@ function authenticateToken(req, res, next) {
 
 
 //jos tämä käytössä käynnistys komennolalla node app.js tai nodemon app.js
-/*
+
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
 
-*/
+
 
 module.exports = app;
