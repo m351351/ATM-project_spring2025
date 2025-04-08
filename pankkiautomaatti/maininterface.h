@@ -36,11 +36,11 @@ private slots:
     void addWithdraw(QNetworkReply *reply);
 
     void handleTransferBtn();
+    void addTransfer(QNetworkReply *reply);
 
     void handleLogOutBtn();
 
 
-    void on_transferBtn_clicked();
 
 private:
     Ui::MainInterface *ui;

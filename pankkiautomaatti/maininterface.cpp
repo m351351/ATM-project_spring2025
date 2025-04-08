@@ -288,27 +288,28 @@ void MainInterface::addWithdraw(QNetworkReply *reply)
 
 void MainInterface::handleTransferBtn()
 {
+    qDebug()<<"transfer button clicked";
+
     bool ok;
     int account  = QInputDialog::getInt(
         this,
         tr("Enter Account Number"),
         tr("Account number:"), 0, 0, 100, 1, &ok);
-    if (ok)
-        //integerLabel->setText(tr("%1%").arg(account));
 
-        // https://doc.qt.io/qt-6/qinputdialog.html#getInt
+    qDebug()<<"asks account number";
+     //Meri SOURCE: https://doc.qt.io/qt-6/qinputdialog.html#getInt
 
-
-        double amount = QInputDialog::getDouble(
-            this,
-            "Enter Deposit Amount",
-            "Amount (€):",
-            0,     // default value
-            0,     // min value
-            10000, // max value
-            2,     // decimals
-            &ok
-            );
+    double amount = QInputDialog::getDouble(
+        this,
+        "Enter Deposit Amount",
+        "Amount (€):",
+        0,     // default value
+        0,     // min value
+        10000, // max value
+        2,     // decimals
+        &ok
+        );
+    qDebug()<<"asks transfer sum";
 
 
 
@@ -318,7 +319,7 @@ void MainInterface::handleTransferBtn()
 
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
-        // jsonObj.insert("amount", amount);
+        jsonObj.insert("amount", amount);
 
         QString site_url = "http://localhost:3000/transfer";
         /*
