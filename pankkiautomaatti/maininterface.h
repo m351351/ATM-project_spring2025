@@ -53,6 +53,8 @@ private:
     QNetworkReply *reply;
     QByteArray response_data;
     QMessageBox objMessageBox;
+
+    QString selectedAccountType = "debit"; // default
     };
 
 #endif // MAININTERFACE_H
