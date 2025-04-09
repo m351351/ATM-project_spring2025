@@ -39,6 +39,8 @@ private slots:
 
     void handleLogOutBtn();
 
+    void handleTypeBox(int luku);
+
 
 private:
     Ui::MainInterface *ui;

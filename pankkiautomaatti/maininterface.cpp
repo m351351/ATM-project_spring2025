@@ -32,6 +32,15 @@ MainInterface::MainInterface(QWidget *parent)
     connect(ui->logOutBtn, &QPushButton::clicked,
             this, &MainInterface::handleLogOutBtn);
 
+
+
+    // ComboBox
+    ui->typeBox->addItem("Debit");
+    ui->typeBox->addItem("Credit");
+
+    connect(ui->typeBox, &QComboBox::activated,
+            this, &MainInterface::handleTypeBox);
+
 }
 
 MainInterface::~MainInterface()
@@ -283,6 +292,11 @@ void MainInterface::handleLogOutBtn()
     qDebug() << "Log out button clicked";
 
     close();
+}
+
+void MainInterface::handleTypeBox(int luku)
+{
+    qDebug() << "Type Box works, Debit = 0 and Credit = 1. User chose: " << luku;
 }
 
 

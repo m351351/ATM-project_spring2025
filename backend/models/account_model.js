@@ -31,7 +31,17 @@ const account = {
             JOIN card on card.card_id = cardaccount.account_id
             WHERE card.rfid_code = ?`,[id], callback);
     },
-    
+
+    // In account.js (model)
+    getAccountsByRfidCode(rfid_code, callback) {
+        return db.query(`
+        SELECT account.account_id
+        FROM account
+        JOIN cardaccount ON cardaccount.account_id = account.account_id
+        JOIN card ON card.card_id = cardaccount.card_id
+        WHERE card.rfid_code = ?`, [rfid_code], callback);
+    },
+
 
     // Add a new account with proper credit limit handling
     add(newAccount, callback) {

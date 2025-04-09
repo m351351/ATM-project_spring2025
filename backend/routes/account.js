@@ -56,6 +56,21 @@ router.get('/:id/account_number', function(request,response){
     });
 });
 
+// get all accounts by rfid_code
+router.get('/:id/allAccounts', function(request,response){
+    account.getAccountsByRfidCode(request.params.id, function(err,result){
+        if(err){
+            response.status(500).json(err);
+        }
+        else if (result.length === 0){
+            response.status(404).json({message: "Account not found"});
+        }
+        else {
+            response.json(result);
+        }
+    });
+});
+
 //get account by customer id
 router.get('/customer/:customer_id', function (req, res) {
     account.getByCustomerId(req.params.customer_id, function (err, result) {
