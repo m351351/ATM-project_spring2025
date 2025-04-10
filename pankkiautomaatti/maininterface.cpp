@@ -55,12 +55,15 @@ void MainInterface::setCardNum(const QString &newCardNum)
     // ui->nameLabel->setText();
 }
 
+// handle depit button ja handle credit button
+// sisälle bool jos painettu = true / false
+// creditille ja debitille omat boolit "credit valittu" tai "depit valittu"
+
 
 
 void MainInterface::handleBalanceBtn()
 {
     qDebug() << "Balance button clicked.";
-
 
     QString site_url="http://localhost:3000/balance/"+cardNum;
     QNetworkRequest request(site_url);
@@ -74,6 +77,7 @@ void MainInterface::handleBalanceBtn()
             this, &MainInterface::getBalanceSlot);
 
     reply = manager->get(request);
+   }
 }
 
 void MainInterface::getBalanceSlot(QNetworkReply *reply)
