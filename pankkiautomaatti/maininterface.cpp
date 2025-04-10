@@ -32,6 +32,15 @@ MainInterface::MainInterface(QWidget *parent)
     connect(ui->logOutBtn, &QPushButton::clicked,
             this, &MainInterface::handleLogOutBtn);
 
+
+
+    // ComboBox
+    ui->typeBox->addItem("Debit");
+    ui->typeBox->addItem("Credit");
+
+    connect(ui->typeBox, &QComboBox::activated,
+            this, &MainInterface::handleTypeBox);
+
 }
 
 MainInterface::~MainInterface()
@@ -65,7 +74,8 @@ void MainInterface::handleBalanceBtn()
 {
     qDebug() << "Balance button clicked.";
 
-    QString site_url="http://localhost:3000/balance/"+cardNum;
+
+    QString site_url="http://localhost:3000/balance/"+cardNum+"/"+selectedAccountType;
     QNetworkRequest request(site_url);
 
     QByteArray myToken=webToken;
@@ -104,7 +114,7 @@ void MainInterface::handleTransactionsBtn()
 {
     qDebug() << "Transactions button clicked.";
 
-    QString site_url="http://localhost:3000/transaction/rfid/"+cardNum;
+    QString site_url="http://localhost:3000/transaction/rfid/";
     QNetworkRequest request(site_url);
 
     QByteArray myToken=webToken;
@@ -175,6 +185,7 @@ void MainInterface::handleDepositBtn()
 
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
+        jsonObj.insert("account_type", selectedAccountType);
         jsonObj.insert("amount", amount);
 
         QString site_url = "http://localhost:3000/deposit";
@@ -253,6 +264,7 @@ void MainInterface::handleWithdrawBtn()
 
     QJsonObject jsonObj;
     jsonObj.insert("rfid_code", cardNum);
+    jsonObj.insert("account_type", selectedAccountType);
     jsonObj.insert("amount", amount);
 
     QString site_url = "http://localhost:3000/withdraw";
@@ -387,6 +399,13 @@ void MainInterface::handleLogOutBtn()
     qDebug() << "Log out button clicked";
 
     close();
+}
+
+void MainInterface::handleTypeBox(int luku)
+{
+    selectedAccountType = ui->typeBox->itemText(luku).toLower(); // debit or credit
+    qDebug() << "Type Box works, Debit = 0 and Credit = 1. User chose: " << luku;
+    qDebug() << "Selected account type: " << selectedAccountType;
 }
 
 

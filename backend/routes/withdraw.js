@@ -5,15 +5,15 @@ const balance = require('../models/balance_model');
 const account = require('../models/account_model');
 
 router.post('/', function (request, response) {
-    const { rfid_code, amount } = request.body;
-    console.log("Received withdrawal request:", { rfid_code, amount }); // Debug
+    const { rfid_code, account_type, amount } = request.body;
+    console.log("Received withdrawal request:", { rfid_code, account_type, amount }); // Debug
 
-    if (!rfid_code || !amount) {
-        console.log("Error: rfid_code or amount missing"); // Debug
+    if (!rfid_code || !account_type || !amount) {
+        console.log("Error: rfid_code, account_type or amount missing"); // Debug
         return response.status(400).json({ message: "rfid_code and amount are required." });
     }
 
-    balance.getBalance(rfid_code, function (err, result) {
+    balance.getBalance(rfid_code, account_type, function (err, result) {
         if(err) {
             console.error("Error getting balance:", err); // Debug
             return response.status(500).json(err);
@@ -63,7 +63,7 @@ router.post('/', function (request, response) {
                     }
                 
                     // Proceed with withdrawal
-                    withdraw.addWithdraw(rfid_code, amount, function (err, result) {
+                    withdraw.addWithdraw(rfid_code, account_type, amount, function (err, result) {
                         if (err) {
                             console.error("Error adding withdrawal:", err); // Debug
                             return response.status(500).json(err);

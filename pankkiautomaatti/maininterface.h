@@ -40,6 +40,8 @@ private slots:
 
     void handleLogOutBtn();
 
+    void handleTypeBox(int luku);
+
 
 
 private:
@@ -53,6 +55,8 @@ private:
     QNetworkReply *reply;
     QByteArray response_data;
     QMessageBox objMessageBox;
+
+    QString selectedAccountType = "debit"; // default
     };
 
 #endif // MAININTERFACE_H

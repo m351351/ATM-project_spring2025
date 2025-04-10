@@ -1,8 +1,10 @@
+
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "maininterface.h"
 #include "pinui.h"
 #include <QDebug>
+#include <QInputDialog>
 
 
 
@@ -19,7 +21,7 @@ MainWindow::MainWindow(QWidget *parent)
     //connect(lähettäjänosoite, lähettäjänsignaalifunktionosoite,
     // vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
 
-   /* connect(ui->card, &QPushButton::clicked,
+    /* connect(ui->card, &QPushButton::clicked,
             this, &MainWindow::handleCardButton);*/ //TÄMÄ NYT 2104
 
     connect(ui->pin, &QPushButton::clicked,
@@ -36,10 +38,10 @@ MainWindow::MainWindow(QWidget *parent)
 
 
     //        vastaanottajanosoite, vastaanottajansignaaliFunktiosoite
-  //  connect(ui->card, &QPushButton::clicked,        // Card button connection
+    //  connect(ui->card, &QPushButton::clicked,        // Card button connection
     //        this, &MainWindow::handleCardButton);
 
-   /* connect(ui->pin, &QPushButton::clicked,         // Pin button connection
+    /* connect(ui->pin, &QPushButton::clicked,         // Pin button connection
             this, &MainWindow::handlePinButton); //tämä kahdesti, meri otti pois käytöstä mergen yhteydessä */
 
 
@@ -71,7 +73,7 @@ MainWindow::~MainWindow()
 
 }*/ // TURHA!!! -meri 290325-2200
 
-    /*reader = new Reader(this);
+/*reader = new Reader(this);
     connect(reader,&Reader::sendCardNum,
             this,&MainWindow::handleCardNum);
     //sitte kun RFID muuta osoite (?)

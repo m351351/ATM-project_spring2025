@@ -59,6 +59,5 @@ private:
     void handleLoginError(const QString &message);
     void updateAttemptsDisplay();
     sound *soundManager;
-
 };
 #endif // MAINWINDOW_H

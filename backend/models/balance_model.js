@@ -1,13 +1,16 @@
 const db = require('../database.js');
 
 const balance = {
-    getBalance (id, callback){
+    getBalance (rfid_code, account_type, callback){
+        console.log("Model - rfid_code: ", rfid_code);
+        console.log("Model - account_type: ", account_type);
+
         return db.query(
             `SELECT account.balance FROM account 
             JOIN cardaccount ON cardaccount.account_id = account.account_id
             JOIN card ON card.card_id = cardaccount.card_id
-            WHERE card.rfid_code = ?;`,
-            [id], callback)
+            WHERE card.rfid_code = ? AND account.account_type = ?;`,
+            [rfid_code, account_type], callback)
         },
 
     getCreditLimit (id, callback) {
