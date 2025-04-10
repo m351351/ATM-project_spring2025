@@ -2,10 +2,10 @@ const db = require('../database.js');
 
 const transfer = {
     // Add a new transfer
-    addTransfer(amount, account_id, callback) {
+    addTransfer(from_account_id, to_account_id, amount, callback) {
         return db.query(
-            'UPDATE account SET balance = balance + ? WHERE account_id = ?',
-            [amount, account_id], callback
+            'CALL debit_transfer(?,?,?)',
+            [from_account_id, to_account_id, amount], callback
         );
     }
 }

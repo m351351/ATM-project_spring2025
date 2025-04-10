@@ -6,16 +6,19 @@ const transfer = require('../models/transfer_model');
 
 router.post('/', function (request, response)
 {
-    const { account_id, amount } = request.body;
-    console.log("Received transfer request:", { account_id, amount }); // Debug
+    const { from_account_id, to_account_id, amount } = request.body;
+    console.log("Received transfer request:", { from_account_id, to_account_id, amount }); // Debug
 
-    if (!account_id || !amount) 
+    if (!from_account_id || !to_account_id || !amount)
     {
         console.log("Error: account_id or amount missing"); // Debug
         return response.status(400).json({ message: "account_id and amount are required." });
     }
 
-    balance.getBalance(account_id, function (err, result)
+
+
+
+    balance.getBalance(from_account_id, function(err, result)
     {
         if(err)
         {
@@ -23,9 +26,17 @@ router.post('/', function (request, response)
             return response.status(500).json(err);
         }
 
+        //---------------------------------------
+        //---------------------------------------
+        if (balanceResult.length === 0)
+        {
+            return response.status(404).json({ message: "From account not found." });
+        }
+        const availableBalance = balanceResult[0].balance;
+        //---------------------------------------
+        //---------------------------------------
 
-
-        account.checkAccountType(account_id, function(err, result)
+        account.checkAccountType(from_account_id, function(err, result)
         {
             if(err)
             {
@@ -38,11 +49,12 @@ router.post('/', function (request, response)
                 console.log("Account not found for rfid_code:", rfid_code); // Debug
                 return response.status(404).json({ message: "Card not found." });
             }
+
             const account_type = result[0].account_type;
             console.log("Account type:", account_type); // Debug
 
 
-            balance.getCreditLimit(rfid_code, function(err, result)
+            balance.getCreditLimit(from_account_id, function(err, result)
             {
                 if(err)
                 {
@@ -72,7 +84,7 @@ router.post('/', function (request, response)
                     }
                 
                     // Proceed with transfer
-                    transfer.addTransfer(amount, account_id, function (err, result)
+                    transfer.addTransfer(from_account_id, to_account_id, amount, function (err, result)
                     {
                         if (err)
                         {
@@ -87,6 +99,7 @@ router.post('/', function (request, response)
         });
     });
 });
+
 
 
 module.exports = router;

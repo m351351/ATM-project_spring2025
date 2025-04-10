@@ -87,7 +87,7 @@ void MainInterface::handleBalanceBtn()
             this, &MainInterface::getBalanceSlot);
 
     reply = manager->get(request);
-   }
+
 }
 
 void MainInterface::getBalanceSlot(QNetworkReply *reply)
