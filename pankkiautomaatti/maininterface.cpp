@@ -328,7 +328,6 @@ void MainInterface::handleTransferBtn()
     qDebug()<<"asks transfer sum";
 
 
-
     // If user pressed OK
     if (ok)
     {
@@ -340,7 +339,7 @@ void MainInterface::handleTransferBtn()
         QString site_url = "http://localhost:3000/transfer";
         /*
 ----------------------------------------
-yläpuolella olevalle riville pitää deposit tilalle laittaa esim transfer ja tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu
+yläpuolella olevalle riville pitää tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu
 ________________________________________
 */
         QNetworkRequest request(site_url);
