@@ -307,13 +307,22 @@ void MainInterface::handleTransferBtn()
     qDebug()<<"transfer button clicked";
 
     bool ok;
-    int account  = QInputDialog::getInt(
+    int fromAccount  = QInputDialog::getInt(
         this,
-        tr("Enter Account Number"),
+        tr("Send from accout:"),
         tr("Account number:"), 0, 0, 100, 1, &ok);
 
     qDebug()<<"asks account number";
-     //Meri SOURCE: https://doc.qt.io/qt-6/qinputdialog.html#getInt
+
+    int toAccount  = QInputDialog::getInt(
+        this,
+        tr("Send to account: "),
+        tr("Account number:"), 0, 0, 100, 1, &ok);
+
+    qDebug()<<"asks account number";
+
+
+    //Meri SOURCE: https://doc.qt.io/qt-6/qinputdialog.html#getInt
 
     double amount = QInputDialog::getDouble(
         this,
@@ -334,6 +343,8 @@ void MainInterface::handleTransferBtn()
 
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
+        jsonObj.insert("from_account_id", fromAccount);
+        jsonObj.insert("to_account_id", toAccount);
         jsonObj.insert("amount", amount);
 
         QString site_url = "http://localhost:3000/transfer";
