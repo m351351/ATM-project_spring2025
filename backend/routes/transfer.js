@@ -9,18 +9,26 @@ router.post('/', function (request, response)
     const { from_account_id, to_account_id, amount } = request.body;
     console.log("Received transfer request:", { from_account_id, to_account_id, amount }); // Debug
     const rfid_code = request.user.rfid_code;
-
+//--------------------------
+// 1. katsotaan onko tarvittavat tiedot annettu
+//--------------------------
     if (!from_account_id || !to_account_id || !amount)
     {
         console.log("Error: account_id or amount missing"); // Debug
         return response.status(400).json({ message: "account_id and amount are required." });
     }
+//**************************
+
+
+
+
 
     //kato mika RFID on kirjautunut
     console.log("Tsekkaus RFID!", rfid_code);
 
-
-    // Tarkasta omistaako lahettaja tilin jolta aikoo siirron tehda
+//--------------------------
+// 2.Tarkasta omistaako lahettaja tilin jolta aikoo siirron tehda
+//--------------------------
     account.checkAccountOwner(from_account_id, function (err, result){
 
         if (err){
@@ -38,9 +46,13 @@ router.post('/', function (request, response)
             console.log("Unauthorized transfer attempt by RFID:", rfid_code, "for account:", from_account_id);
             return response.status(403).json({ message: "You are not authorized to transfer from this account." });
         }
-   
+//**************************
 
-    // Tarkasta onko lahettajaa olemassa
+//--------------------------
+// 3. Tarkasta onko lahettajaa olemassa
+//--------------------------
+
+    
     console.log("Tsekkaus 1!", from_account_id);
     balance.getBalanceByAccountId(from_account_id, function (err, result) {
         if (err) {
@@ -70,9 +82,13 @@ router.post('/', function (request, response)
         // tama on turvatoimi, jotta laskutoimitukset menevat oikein
         const currentBalance = parseFloat(result[0].balance);
         console.log("Current balance:", currentBalance);
-
+//**************************
     
-        // Tarkasta onko kyseessa credit
+
+//--------------------------
+// 4. Tarkasta onko kyseessa credit
+//--------------------------
+ 
         let availableBalance = result[0].balance;
         console.log("Available balance retrieved:", availableBalance); // Debug
 
@@ -89,11 +105,15 @@ router.post('/', function (request, response)
             }
             const account_type = result[0].account_type;
             console.log("Account type:", account_type); // Debug
+//**************************
 
+//--------------------------
+// 5. Tarkasta credit saldo
+//--------------------------
 
             balance.getCreditLimitByAccountId(from_account_id, function(err, result){
                 console.log("Tsekataan credit limit");
-
+    
                 if(err) {
                     console.error("Error getting credit limit:", err); // Debug
                     return response.status(500).json(err);
@@ -105,34 +125,52 @@ router.post('/', function (request, response)
                 const credit_limit = result[0].credit_limit;
                 console.log("Credit limit:", credit_limit); // Debug
 
+//**************************       
 
-                if (account_type === "credit") {
-                    // Credit account withdrawal logic
-                    const totalBalance = parseFloat(availableBalance) + parseFloat(credit_limit);
-                    console.log("Credit account detected. Total available balance (including credit):", totalBalance); // Debug
-               
-                    console.log("Requested withdrawal amount:", amount); // Debug
-                    if (amount > totalBalance) {
-                        console.log("Insufficient funds. Available:", totalBalance, "Requested:", amount); // Debug
-                        return response.status(400).json({ message: "Insufficient funds." });
-                    }        
- }
+//--------------------------
+// 6. Tee ehdot joiden mukaan rahoja siirretään
+//--------------------------
+
+if (account_type === "credit") {
+    // Credit account withdrawal logic
+    const totalBalance = parseFloat(availableBalance) + parseFloat(credit_limit);
+    console.log("Credit account detected. Total available balance (including credit):", totalBalance); // Debug
+
+    console.log("Requested withdrawal amount:", amount); // Debug
+    if (amount > totalBalance) {
+        console.log("Insufficient funds. Available:", totalBalance, "Requested:", amount); // Debug
+        return response.status(400).json({ message: "Insufficient funds." });
+    } 
+    
+}
+    else {
+        console.log("Hey, this ain't no credit card!")
+        // Tarkista vain, että on riittävästi saldoa ei-crediteissä
+        if (parseFloat(amount) > parseFloat(currentBalance)) {
+            console.log("Insufficient funds. Available:", currentBalance, "Requested:", amount); // Debug
+            return response.status(400).json({ message: "Insufficient funds." });
+        }
+   
+
+}
 
 
 
 
-       // Proceed with transfer
-       transfer.addTransfer(from_account_id, to_account_id, amount, function (err, result)
-       {
-           if (err)
-           {
-               console.error("Error making transfer:", err); // Debug
-               return response.status(500).json(err);
-           }
-           console.log("Transfer successful:", result); // Debug
-           response.status(200).json({ message: "Transfer successful.", result });
-       });
-   } );
+// Proceed with transfer
+transfer.addTransfer(from_account_id, to_account_id, amount, function (err, result)
+{
+if (err)
+{
+console.error("Error making transfer:", err); // Debug
+return response.status(500).json(err);
+}
+console.log("Transfer successful:", result); // Debug
+response.status(200).json({ message: "Transfer successful.", result });
+});
+
+
+} );
 });
 });
 });  
