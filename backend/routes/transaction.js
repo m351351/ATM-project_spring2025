@@ -28,6 +28,7 @@ router.get('/:id', function (request, response) {
 });
 
 router.get('/rfid/:id', function(request, response) {
+    console.log('Received RFID code:', request.params.id);
     transaction.getByRFID(request.params.id, function(err, result) {
         if(err) {
             response.status(500).json(err);
@@ -78,6 +79,16 @@ router.post('/', function (req, res) {
         }
 
         console.log("New balance after transaction:", newBalance);
+
+        const transactionData = {
+            account_id,
+            card_id,
+            transaction_type,
+            summa,
+            customer_id,
+            date: new Date().toISOString(), // Ensure correct date format
+        };
+
 
         // Step 2: Add transaction
         transaction.add(req.body, function (err, result) {

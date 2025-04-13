@@ -22,32 +22,44 @@ const transaction = {
     },
 
     // Get transaction by RFID
-    getByRFID(rfid_code, callback) {
-        return db.query(
-            `SELECT transaction.transaction_id, transaction.date, transaction.transaction_type, transaction.summa, transaction.customer_id
-            FROM transaction
-            JOIN cardaccount on transaction.account_id = cardaccount.account_id
-            JOIN card on card.card_id = cardaccount.card_id
-            WHERE card.rfid_code = ?
-            ORDER BY transaction.date DESC
-            LIMIT 10`, [rfid_code], function(err, result){
-                if(err) {
-                    callback(err, null);
-                }
-                else {
-                    callback(null, result);
-                }
+getByRFID(rfid_code, callback) {
+    return db.query(
+        `SELECT transaction.transaction_id, transaction.date, transaction.transaction_type, transaction.summa, transaction.customer_id
+         FROM transaction
+         JOIN cardaccount ON transaction.account_id = cardaccount.account_id
+         JOIN card ON card.card_id = cardaccount.card_id
+         WHERE card.rfid_code = ?
+         ORDER BY transaction.date DESC
+         LIMIT 10`, 
+        [rfid_code], 
+        function(err, result) {
+            if (err) {
+                callback(err, null);
+            } else {
+                callback(null, result);
             }
-        );
-    },
+        }
+    );
+},
+
 
     // Add a new transaction (auto-sets date)
     add(newTransaction, callback) {
+        console.log("Adding transaction:", newTransaction);
         db.query(
             `INSERT INTO transaction (account_id, card_id, transaction_type, summa, customer_id, date)
              VALUES (?, ?, ?, ?, ?, NOW())`,  // NOW() automatically sets the date
             [newTransaction.account_id, newTransaction.card_id, newTransaction.transaction_type, newTransaction.summa, newTransaction.customer_id],
-            callback
+            //callback
+            function (err, result) {
+                if (err) {
+                    console.error("Error adding transaction:", err);
+                    callback(err, null); // Ensure error handling
+                } else {
+                    console.log("Transaction added:", result); // Debug log to verify transaction insertion
+                    callback(null, result);
+                }
+            }
         );
     },
 
