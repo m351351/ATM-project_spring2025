@@ -116,22 +116,30 @@ void MainInterface::handleTransactionsBtn()
 
     QString site_url="http://localhost:3000/transaction/rfid/";
     QNetworkRequest request(site_url);
+    qDebug() << "Meri debug 1";
 
     QByteArray myToken=webToken;
     request.setRawHeader(QByteArray("Authorization"),(myToken));
+    qDebug() << "Meri debug 2";
+
 
     manager = new QNetworkAccessManager(this);
+    qDebug() << "Meri debug 3";
 
     connect(manager, &QNetworkAccessManager::finished,
             this, &MainInterface::getTransactions);
+    qDebug() << "Meri debug 4";
 
     reply = manager->get(request);
+    qDebug() << "Meri debug 5";
+
 }
 
 void MainInterface::getTransactions(QNetworkReply *reply)
 {
     QByteArray response_data=reply->readAll();
     qDebug() << "DATA: " << response_data;
+    qDebug() << "Meri debug 6";
 
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
 
@@ -350,7 +358,7 @@ void MainInterface::handleTransferBtn()
         QString site_url = "http://localhost:3000/transfer";
         /*
 ----------------------------------------
-yläpuolella olevalle riville pitää tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu
+yläpuolella olevalle riville pitää tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu. Edit: done.
 ________________________________________
 */
         QNetworkRequest request(site_url);
@@ -364,7 +372,7 @@ ________________________________________
                 this, &MainInterface::addTransfer);
         /*
 ----------------------------------------
-yläpuolella olevalle riville pitää addDeopsit tilalle laittaa jotain transferiin liittyvää
+yläpuolella olevalle riville pitää addDeopsit tilalle laittaa jotain transferiin liittyvää. edit: done.
 ________________________________________
 */
         reply = manager->post(request, QJsonDocument(jsonObj).toJson());
