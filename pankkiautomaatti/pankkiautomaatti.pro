@@ -40,3 +40,15 @@ win32: LIBS += -L$$PWD/RFID_DLL/build/debug/ -lRFID_DLL
 
 INCLUDEPATH += $$PWD/RFID_DLL
 DEPENDPATH += $$PWD/RFID_DLL
+
+RESOURCES += \
+    barbieloginlogin.qrc
+
+
+win32:LIBS += -L$$PWD/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/debug/ -lRFID_DLL
+
+INCLUDEPATH += $$PWD/RFID_DLL
+DEPENDPATH += $$PWD/RFID_DLL
+
+win32:CONFIG(release, debug|release): LIBS += -L$$PWD/pankkiautomaatti/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/release/ -lRFID_DLL
+else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/pankkiautomaatti/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/debug/ -lRFID_DLL
