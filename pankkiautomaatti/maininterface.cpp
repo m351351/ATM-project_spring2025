@@ -114,7 +114,7 @@ void MainInterface::handleTransactionsBtn()
 {
     qDebug() << "Transactions button clicked.";
 
-    QString site_url="http://localhost:3000/transaction/";
+    QString site_url="http://localhost:3000/transaction/"+cardNum;
     QNetworkRequest request(site_url);
     qDebug() << "Meri debug 1" << site_url;
 
