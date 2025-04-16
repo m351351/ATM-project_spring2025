@@ -17,7 +17,7 @@ const customer = {
             `SELECT CONCAT(firstname, ' ', secondname) AS Owner 
              FROM customer 
              JOIN card ON card.customer_id = customer.customer_id 
-             WHERE customer.customer_id = ?;`, [id], callback);
+             WHERE card.rfid_code = ?;`, [id], callback);
         },
 
 //add a new customer

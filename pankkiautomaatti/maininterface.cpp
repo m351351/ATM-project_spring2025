@@ -64,7 +64,30 @@ void MainInterface::setCardNum(const QString &newCardNum)
     // ui->nameLabel->setText();
 }
 
+void MainInterface::setOwnerName(const QString &newOwnerName)
+{
+    ownerName = newOwnerName;
+    qDebug() << "Owner name set: " << ownerName;
+    ui->nameLabel->setText(ownerName);
+}
 
+void MainInterface::getOwnerName()
+{
+    qDebug() << "Getting owner's name.";
+
+    QString site_url = "http://localhost:3000/customer/name/"+cardNum;
+    QNetworkRequest request((site_url));
+
+    QByteArray myToken=webToken;
+    qDebug() << "Using token: " << myToken;
+    request.setRawHeader("Authorization",(myToken));
+
+    manager = new QNetworkAccessManager(this);
+
+    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::handleName);
+
+    reply = manager->get(request);
+}
 
 void MainInterface::handleBalanceBtn()
 {
@@ -301,6 +324,22 @@ void MainInterface::handleTypeBox(int luku)
     selectedAccountType = ui->typeBox->itemText(luku).toLower(); // debit or credit
     qDebug() << "Type Box works, Debit = 0 and Credit = 1. User chose: " << luku;
     qDebug() << "Selected account type: " << selectedAccountType;
+}
+
+void MainInterface::handleName(QNetworkReply *reply)
+{
+    response_data = reply->readAll();
+    qDebug() << "Owner name response: " << response_data;
+
+    QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    QJsonObject obj = json_doc.object();
+    QString name = obj.value("Owner").toString();
+    qDebug()<<"Fetched name:" << name;
+
+    setOwnerName(name);
+
+    reply->deleteLater();
+    manager->deleteLater();
 }
 
 

@@ -2918,12 +2918,12 @@
     <rect>
      <x>380</x>
      <y>150</y>
-     <width>58</width>
+     <width>151</width>
      <height>16</height>
     </rect>
    </property>
    <property name="text">
-    <string>TextLabel</string>
+    <string/>
    </property>
   </widget>
   <widget class="QComboBox" name="typeBox">

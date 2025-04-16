@@ -220,11 +220,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
     objMainInterface->setCardNum(ui->cardNum->text());
     objMainInterface->setWebToken(token);
     objMainInterface->open(); // Should i use show, open or exec (?)
+    objMainInterface->getOwnerName();
     // this->hide();
 
     ui->cardNum->clear();
     ui->pinNum->clear();
     ui->attemptsLeft->clear();
+
 
     reply->deleteLater();
     manager->deleteLater();
@@ -247,5 +249,4 @@ void MainWindow::on_changeCard_clicked()
 {
     rfid->openPort();
     rfid->show();
-
 }
