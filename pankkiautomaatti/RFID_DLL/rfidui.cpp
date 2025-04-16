@@ -70,7 +70,7 @@ void rfidui::handleReader()
 
     QByteArray byteArray = port->readAll(); //QByteArray byteArray = port->readAll().trimmed();
     QString str = QString::fromUtf8(byteArray);
-    str = str.sliced(3,11); // https://doc.qt.io/qt-6/qstring.html#sliced
+    str = str.sliced(3,10); // https://doc.qt.io/qt-6/qstring.html#sliced
     //QString str = byteArray.toHex().toUpper();
     emit sendSignalToExe(str);
 }

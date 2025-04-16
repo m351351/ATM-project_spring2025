@@ -116,8 +116,7 @@ void MainInterface::handleTransactionsBtn()
 
     QString site_url="http://localhost:3000/transaction/"+cardNum;
     QNetworkRequest request(site_url);
-    qDebug() << "Meri debug 1" << site_url;
-
+    qDebug() << "Meri debug 1" << cardNum << site_url;
     QByteArray myToken=webToken;
     request.setRawHeader(QByteArray("Authorization"),(myToken));
     qDebug() << "Meri debug 2" << myToken;
@@ -182,14 +181,22 @@ void MainInterface::getTransactions(QNetworkReply *reply)
 
 
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    //meri SOURCE: https://doc.qt.io/qt-6/qjsondocument.html#fromJson
+
+    qDebug() << "Meri debug umphteenth";
+    qDebug() << "Parsed JSON is array:" << json_doc.isArray();
+    qDebug() << "Parsed JSON is object:" << json_doc.isObject();
+    qDebug().noquote() << "JSON string:" << QString(response_data);
+
 
     if (!json_doc.isNull() && json_doc.isArray()) {
         QJsonArray json_array = json_doc.array();
         QString transactions;
+        qDebug() << "Meri debug 9";
 
-        for (int i = 0; i < json_array.size(); ++i) {
+        for (int i = 0; i < 10; ++i) {
             QJsonObject obj = json_array.at(i).toObject();
-
+qDebug() << "Meri debug ruletti pyorii 10";
             QString rawDate = obj.value("date").toString();
             QDateTime dateTime = QDateTime::fromString(rawDate, Qt::ISODate);
             QString formattedDate = dateTime.toString("dd/MM/yyyy - hh:mm");
@@ -202,15 +209,17 @@ void MainInterface::getTransactions(QNetworkReply *reply)
         }
 
         QMessageBox msgBox;
+        qDebug() << "Meri debug 11";
         msgBox.setText("Your 10 latest transactions are:\n" + transactions);
         msgBox.exec();
     }
+
     else {
         // If the result is not an array, show the message (most likely no transactions)
         QJsonObject obj = json_doc.object();
         QString message = obj.value("message").toString();
-
-        QMessageBox::information(this, "Transactions", message.isEmpty() ? "No transactions found." : message);
+qDebug() << "Meri debug 12";
+        QMessageBox::information(this, "Transactions", message.isEmpty() ? "No transactions found QTQTQTQTQTQTQTQTQTQTQ." : message);
     }
 
     reply->deleteLater();

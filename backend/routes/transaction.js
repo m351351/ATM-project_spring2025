@@ -15,25 +15,41 @@ router.get('/', function (req, res) {
 });
 
 // Get a transaction by ID
-router.get('/:id', function (request, response) {
+router.get('/:rfid_code', function (request, response) {
     console.log("meri debug backend 1");
-    transaction.getById(request.params.id, function (err, result) {
+    transaction.getById(request.params.rfid_code, function (err, result) {
         console.log("meri debug backend 2", request.params.id);
 
         if (err) {
             response.status(500).json(err);
-        } else if (!result || result.length === 0) {  // Check if result is null or empty
+                        console.log("meri debug backend 5", "WE DID NOT MAkE IT!!");
+
+        } else if (result.length === 0) {  // Check if result is null or empty
             console.log("meri debug backend 3",result);
 
             response.status(404).json({ message: "Transaction not found" });
-            console.log("meri debug backend 4", "Transaction not found");
+            console.log("meri debug backend 4: tarjotin tyhja");
 
-        } else {
-            response.json(result[0]); 
+            
+        }
+
+        else if (!result) {  // Check if result is null or empty
+            console.log("meri debug backend 31",result);
+
+            response.status(404).json({ message: "Transaction not found" });
+            console.log("meri debug backend 41: ei resulttia");
+
+            
+        }
+        else {
+            response.json(result); 
+            console.log("meri debug backend 5", "WE MADE IT!!");
+
         }
     });
 });
 
+/*
 router.get('/rfid/:id', function(request, response) {
     console.log('Received RFID code:', request.params.id);
     transaction.getByRFID(request.params.id, function(err, result) {
@@ -47,7 +63,7 @@ router.get('/rfid/:id', function(request, response) {
             response.json(result);
         }
     });
-});
+});*/
 
 // Add a new transaction 
 router.post('/', function (req, res) {
