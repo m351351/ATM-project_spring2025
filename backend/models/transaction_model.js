@@ -3,11 +3,12 @@ const db = require('../database.js');
 const transaction = {
     // Get all transactions
     getAll(callback) {
-        return db.query('SELECT * FROM transaction', callback);
+        return db.query('SELECT * FROM transaction ORDER BY transaction.date DESC', callback);
     },
+    // lisasin tanne ORDER BY linjan nii saadaan viimeisimmät tapahtumat -meri 140525-1224
 
     // Get transaction by ID
-    getById(id, callback) {
+   /* getById(id, callback) {
         return db.query(
             'SELECT * FROM transaction WHERE transaction_id = ?', 
             [id], 
@@ -19,7 +20,33 @@ const transaction = {
                 }
             }
         );
-    },
+    },*/
+
+//---------------------------
+// meri kokeilee juttuja 140425-1202
+//---------------------------
+
+ // Get transaction by ID
+ getById(account_id, callback) {
+    return db.query(
+        `SELECT * FROM transaction 
+        JOIN cardAccount ON cardAccount.card_id = transaction.card_id
+        WHERE cardAccount.account_id = ?`,  
+
+        [account_id], 
+        function (err, result) {
+            if (err) {
+                callback(err, null);
+            } else {
+                callback(null, result); 
+            }
+        }
+    );
+},
+//---------------------------
+// meri kokeilee juttuja 140425-1202
+// vaihdoin taman hakemaan tietoja rfid_codella pelkan tapahtuma_idn sijaan
+//---------------------------
 
     // Get transaction by RFID
 getByRFID(rfid_code, callback) {

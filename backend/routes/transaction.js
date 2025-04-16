@@ -16,11 +16,18 @@ router.get('/', function (req, res) {
 
 // Get a transaction by ID
 router.get('/:id', function (request, response) {
+    console.log("meri debug backend 1");
     transaction.getById(request.params.id, function (err, result) {
+        console.log("meri debug backend 2", request.params.id);
+
         if (err) {
             response.status(500).json(err);
         } else if (!result || result.length === 0) {  // Check if result is null or empty
+            console.log("meri debug backend 3",result);
+
             response.status(404).json({ message: "Transaction not found" });
+            console.log("meri debug backend 4", "Transaction not found");
+
         } else {
             response.json(result[0]); 
         }

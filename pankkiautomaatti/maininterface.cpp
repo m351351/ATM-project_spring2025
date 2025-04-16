@@ -114,24 +114,24 @@ void MainInterface::handleTransactionsBtn()
 {
     qDebug() << "Transactions button clicked.";
 
-    QString site_url="http://localhost:3000/transaction/rfid/";
+    QString site_url="http://localhost:3000/transaction/";
     QNetworkRequest request(site_url);
-    qDebug() << "Meri debug 1";
+    qDebug() << "Meri debug 1" << site_url;
 
     QByteArray myToken=webToken;
     request.setRawHeader(QByteArray("Authorization"),(myToken));
-    qDebug() << "Meri debug 2";
+    qDebug() << "Meri debug 2" << myToken;
 
 
     manager = new QNetworkAccessManager(this);
-    qDebug() << "Meri debug 3";
+    qDebug() << "Meri debug 3" << manager;
 
     connect(manager, &QNetworkAccessManager::finished,
             this, &MainInterface::getTransactions);
-    qDebug() << "Meri debug 4";
+    qDebug() << "Meri debug 4: connect";
 
     reply = manager->get(request);
-    qDebug() << "Meri debug 5";
+    qDebug() << "Meri debug 5" << reply;
 
 }
 
@@ -171,9 +171,15 @@ void MainInterface::handleTransactionsBtn()
 }*/
 
 void MainInterface::getTransactions(QNetworkReply *reply)
-{
+{    qDebug() << "Meri debug 6";
+
     QByteArray response_data = reply->readAll();
+    qDebug() << "Meri debug 7";
+
     qDebug() << "DATA: " << response_data;
+    qDebug() << "Meri debug 8";
+
+
 
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
 
