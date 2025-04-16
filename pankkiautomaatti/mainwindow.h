@@ -38,7 +38,7 @@ private slots:
     void on_btnLogin_clicked();
     void loginSlot(QNetworkReply *response); // http POST
 
-    void on_changeCard_clicked();
+    //void on_changeCard_clicked();
 
 private:
     Ui::MainWindow *ui;
@@ -59,6 +59,5 @@ private:
     void handleLoginError(const QString &message);
     void updateAttemptsDisplay();
     sound *soundManager;
-
 };
 #endif // MAINWINDOW_H

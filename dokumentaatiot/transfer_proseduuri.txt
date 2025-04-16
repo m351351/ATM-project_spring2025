@@ -1,0 +1,61 @@
+
+
+DELIMITER //
+
+CREATE PROCEDURE debit_transfer
+(
+    IN first_id INT, 
+    IN second_id INT, 
+    IN amount DOUBLE
+)
+-- meri SOURCE: https://peatutor.com/databases/sql.php#transaction
+
+BEGIN
+    DECLARE test1, test2 INT DEFAULT 0;
+    DECLARE from_card_id, from_customer_id INT;
+    DECLARE to_card_id, to_customer_id INT;
+-- meri SOURCE:https://peatutor.com/databases/sql.php#procedures
+
+    SELECT card.card_id, account.customer_id 
+    INTO from_card_id, from_customer_id
+    FROM account
+    JOIN cardaccount USING(account_id)
+    JOIN card USING(card_id)
+    WHERE account.account_id = first_id
+    LIMIT 1;
+-- meri SOURCE: https://dev.mysql.com/doc/refman/8.0/en/select-into.html
+
+    SELECT card.card_id, account.customer_id 
+    INTO to_card_id, to_customer_id
+    FROM account
+    JOIN cardaccount USING(account_id)
+    JOIN card USING(card_id)
+    WHERE account.account_id = second_id
+    LIMIT 1;
+
+    START TRANSACTION;
+
+    UPDATE account 
+    SET balance = balance - amount 
+    WHERE account_id = first_id AND balance >= amount;
+    SET test1 = ROW_COUNT();
+
+    UPDATE account 
+    SET balance = balance + amount 
+    WHERE account_id = second_id;
+    SET test2 = ROW_COUNT();
+
+    IF (test1 > 0 AND test2 > 0) THEN
+        COMMIT;
+
+        INSERT INTO transaction (account_id, card_id, customer_id, transaction_type, summa, date)
+        VALUES (first_id, from_card_id, from_customer_id, 'withdraw', amount, NOW());
+
+        INSERT INTO transaction (account_id, card_id, customer_id, transaction_type, summa, date)
+        VALUES (second_id, to_card_id, to_customer_id, 'deposit', amount, NOW());
+    ELSE
+        ROLLBACK;
+    END IF;
+END //
+
+DELIMITER ;

@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcrypt');
@@ -24,6 +25,12 @@ router.post('/',
                 if(compareResult) {
                   console.log("success");
 
+                  // Generate a token with rfid_code and pin_code
+                  const token = generateAccessToken({ rfid_code: user, pin_code: pass});
+                  response.setHeader('Content-Type', 'application/json');
+                  response.send(token);
+
+                  /* 
                   // Fetch the account_id related to the card
                   database.query(
                     `SELECT cardaccount.account_id FROM cardaccount
@@ -47,7 +54,7 @@ router.post('/',
                         response.send(false);
                       }
                     }
-                  );
+                  );*/
                 }
                 else 
                 {

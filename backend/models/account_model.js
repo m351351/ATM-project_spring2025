@@ -24,14 +24,39 @@ const account = {
             WHERE card.rfid_code = ?`, [id], callback);
     },
 
+    checkAccountTypeByAccountId(account_id, callback) {
+        return db.query(`SELECT account.account_type  FROM card 
+            JOIN cardaccount ON card.card_id = cardaccount.card_id
+            JOIN account ON account.account_id = cardaccount.account_id
+            WHERE account.account_id = ?`, [account_id], callback);
+    },
+
+    // tsekkaillan tama account_id:lla transferia varten
+    checkAccountOwner(account_id, callback) {
+        return db.query(`SELECT rfid_code FROM card 
+            JOIN cardaccount ON card.card_id = cardaccount.card_id
+            JOIN account ON account.account_id = cardaccount.account_id
+            WHERE account.account_id = ?`, [account_id], callback);
+    },
+
     // Get account_number
     getAccountNumber(id, callback) {
         return db.query (`SELECT account.account_number FROM account
             JOIN cardaccount ON cardaccount.account_id = account.account_id
-            JOIN card on card.card_id = cardaccount.account_id
+            JOIN card on card.card_id = card.account_id
             WHERE card.rfid_code = ?`,[id], callback);
     },
-    
+
+    // In account.js (model)
+    getAccountsByRfidCode(rfid_code, callback) {
+        return db.query(`
+        SELECT account.account_id
+        FROM account
+        JOIN cardaccount ON cardaccount.account_id = account.account_id
+        JOIN card ON card.card_id = cardaccount.card_id
+        WHERE card.rfid_code = ?`, [rfid_code], callback);
+    },
+
 
     // Add a new account with proper credit limit handling
     add(newAccount, callback) {
