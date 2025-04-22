@@ -38,12 +38,14 @@ private slots:
     void addWithdraw(QNetworkReply *reply);
 
     void handleTransferBtn();
+    void addTransfer(QNetworkReply *reply);
 
     void handleLogOutBtn();
 
     void handleTypeBox(int luku);
 
     void handleName(QNetworkReply *reply);
+
 
 
 private:

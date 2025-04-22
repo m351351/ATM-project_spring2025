@@ -2,6 +2,7 @@ backend/node_modules/
 pankkiautomaatti/build/
 pankkiautomaatti/RFID_DLL/build
 pankkiautomaatti/*.user
+testailut/untitled/build/
 /.vscode
 
 .env

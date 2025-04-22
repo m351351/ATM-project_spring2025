@@ -4,6 +4,8 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+//var app = require('../app');
+
 
 // Import routes
 var indexRouter = require('./routes/index');
@@ -15,6 +17,9 @@ var transactionRouter = require('./routes/transaction');
 var depositRouter = require('./routes/deposit');
 var balanceRouter = require('./routes/balance');
 var withdrawRouter = require('./routes/withdraw');
+var transferRouter = require('./routes/transfer');
+
+
 
 var loginRouter = require('./routes/login');
 var jwt = require('jsonwebtoken');
@@ -42,6 +47,8 @@ app.use('/transaction', transactionRouter);
 app.use('/deposit', depositRouter);
 app.use('/balance', balanceRouter);
 app.use('/withdraw', withdrawRouter);
+app.use('/transfer', transferRouter);
+
 
 function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization']
@@ -66,8 +73,8 @@ function authenticateToken(req, res, next) {
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
-});
+});*/
 
-*/
+
 
 module.exports = app;

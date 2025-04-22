@@ -12,14 +12,33 @@ const card = {
         return db.query('SELECT * FROM card WHERE card_id = ?', [cardId], callback);
     },
 
-    // Add a new card 
-    add(newCard, callback){
-        bcrypt.hash(newCard.pin_code, 10, function(err, hashed_pin_code){
-        return db.query('INSERT INTO card (customer_id, pin_code, rfid_code) VALUES (?, ?, ?)',
-        [newCard.customer_id, hashed_pin_code, newCard.rfid_code], callback);
-    })
-    },
-    
+    // Add a new card
+    add(newCard, callback) {
+        console.log("Adding new card:", newCard);   
+    // Hash the pin_code before inserting it into the database
+    bcrypt.hash(newCard.pin_code, 10, function(err, hashed_pin_code) {
+        if (err) {
+            console.error("Error hashing pin:", err);
+            callback(err, null); // Return an error if hashing fails
+            return;
+        }
+        console.log("Hashed pin:", hashed_pin_code);
+        // Insert the new card into the card table
+        db.query('INSERT INTO card (customer_id, pin_code, rfid_code) VALUES (?, ?, ?)', 
+        [newCard.customer_id, hashed_pin_code, newCard.rfid_code], (err, result) => {
+            if (err) {
+                console.error("Error inserting card:", err);
+                callback(err, null); // Return an error if the query fails
+                return;
+            }
+            
+            // Log success and return result
+            console.log("Card inserted:", result);
+            callback(null, result); // Return the result of the insert operation
+        });
+    });
+},
+
     
     // Update card details
     update(cardId, updatedCard, callback) {

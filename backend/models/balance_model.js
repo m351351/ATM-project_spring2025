@@ -21,6 +21,22 @@ const balance = {
             WHERE card.rfid_code = ?;`,
             [id],callback)
         },
+
+        // tarvitaan transferissa -meri
+        getBalanceByAccountId (account_id, callback){
+            return db.query (
+            `SELECT balance FROM account
+            WHERE account_id = ?;`,
+            [account_id],callback)
+            },
+        
+        getCreditLimitByAccountId (account_id, callback) {
+            return db.query (
+                `SELECT account.credit_limit FROM account
+            WHERE account_id = ?;`,
+                [account_id],callback)
+            },
+
 };
 
 module.exports = balance;

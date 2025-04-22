@@ -123,8 +123,6 @@ void MainWindow::handlePinuiTimeOut()
 
 void MainWindow::handleSignal(QString st)
 {
-
-
     connect(rfid,&rfidui::sendSignalToExe,
             this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
 
@@ -245,8 +243,13 @@ void MainWindow::updateAttemptsDisplay()
     ui->attemptsLeft->setText(QString::number(remainingAttempts));
 }
 
-void MainWindow::on_changeCard_clicked()
+/*void MainWindow::on_changeCard_clicked()
 {
     rfid->openPort();
     rfid->show();
 }
+
+
+}*/ //Tämä poistunut käytöstä viime viikon aikana -meri 070425-1106
+
+

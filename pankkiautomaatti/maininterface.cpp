@@ -40,7 +40,6 @@ MainInterface::MainInterface(QWidget *parent)
 
     connect(ui->typeBox, &QComboBox::activated,
             this, &MainInterface::handleTypeBox);
-
 }
 
 MainInterface::~MainInterface()
@@ -61,8 +60,8 @@ void MainInterface::setCardNum(const QString &newCardNum)
 {
     cardNum = newCardNum;
     ui->cardNumLabel->setText(cardNum);
-    // ui->nameLabel->setText();
 }
+
 
 void MainInterface::setOwnerName(const QString &newOwnerName)
 {
@@ -70,6 +69,11 @@ void MainInterface::setOwnerName(const QString &newOwnerName)
     qDebug() << "Owner name set: " << ownerName;
     ui->nameLabel->setText(ownerName);
 }
+
+// handle depit button ja handle credit button
+// sisälle bool jos painettu = true / false
+// creditille ja debitille omat boolit "credit valittu" tai "depit valittu"
+
 
 void MainInterface::getOwnerName()
 {
@@ -102,9 +106,11 @@ void MainInterface::handleBalanceBtn()
 
     manager = new QNetworkAccessManager(this);
 
-    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::getBalanceSlot);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::getBalanceSlot);
 
     reply = manager->get(request);
+
 }
 
 void MainInterface::getBalanceSlot(QNetworkReply *reply)
@@ -131,7 +137,7 @@ void MainInterface::handleTransactionsBtn()
 {
     qDebug() << "Transactions button clicked.";
 
-    QString site_url="http://localhost:3000/transaction/rfid/";
+    QString site_url="http://localhost:3000/transaction/"+cardNum;
     QNetworkRequest request(site_url);
 
     QByteArray myToken=webToken;
@@ -139,15 +145,17 @@ void MainInterface::handleTransactionsBtn()
 
     manager = new QNetworkAccessManager(this);
 
-    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::getTransactions);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::getTransactions);
 
     reply = manager->get(request);
 }
 
-void MainInterface::getTransactions(QNetworkReply *reply)
+/*void MainInterface::getTransactions(QNetworkReply *reply)
 {
-    QByteArray response_data=reply->readAll();
+    //QByteArray response_data=reply->readAll();
     qDebug() << "DATA: " << response_data;
+    qDebug() << "Meri debug 6";
 
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
 
@@ -174,9 +182,68 @@ void MainInterface::getTransactions(QNetworkReply *reply)
         msgBox.setText("Your 10 latest transactions are: "+transactions);
         msgBox.exec();
     }
+    //reply->deleteLater();
+    manager->deleteLater();
+}*/
+
+void MainInterface::getTransactions(QNetworkReply *reply)
+{
+    qDebug() << "Meri debug 6";
+
+    QByteArray response_data = reply->readAll();
+    qDebug() << "Meri debug 7";
+
+    qDebug() << "DATA: " << response_data;
+    qDebug() << "Meri debug 8";
+
+
+
+    QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    //meri SOURCE: https://doc.qt.io/qt-6/qjsondocument.html#fromJson
+
+    qDebug() << "Meri debug umphteenth";
+    qDebug() << "Parsed JSON is array:" << json_doc.isArray();
+    qDebug() << "Parsed JSON is object:" << json_doc.isObject();
+    qDebug().noquote() << "JSON string:" << QString(response_data);
+
+
+    if (!json_doc.isNull() && json_doc.isArray()) {
+        QJsonArray json_array = json_doc.array();
+        QString transactions;
+        qDebug() << "Meri debug 9";
+
+        for (int i = 0; i < 10; ++i) {
+            QJsonObject obj = json_array.at(i).toObject();
+qDebug() << "Meri debug ruletti pyorii 10";
+            QString rawDate = obj.value("date").toString();
+            QDateTime dateTime = QDateTime::fromString(rawDate, Qt::ISODate);
+            QString formattedDate = dateTime.toString("dd/MM/yyyy - hh:mm");
+
+            QString transaction = QString("Date: %1 \n Type: %2 \n Summa: %3 euros \n")
+                                      .arg(formattedDate)
+                                      .arg(obj.value("transaction_type").toString())
+                                      .arg(obj.value("summa").toString());
+            transactions += transaction + "\n";
+        }
+
+        QMessageBox msgBox;
+        qDebug() << "Meri debug 11";
+        msgBox.setText("Your 10 latest transactions are:\n" + transactions);
+        msgBox.exec();
+    }
+
+    else {
+        // If the result is not an array, show the message (most likely no transactions)
+        QJsonObject obj = json_doc.object();
+        QString message = obj.value("message").toString();
+qDebug() << "Meri debug 12";
+        QMessageBox::information(this, "Transactions", message.isEmpty() ? "No transactions found QTQTQTQTQTQTQTQTQTQTQ." : message);
+    }
+
     reply->deleteLater();
     manager->deleteLater();
 }
+
 
 void MainInterface::handleDepositBtn()
 {
@@ -193,11 +260,12 @@ void MainInterface::handleDepositBtn()
         10000, // max value
         2,     // decimals
         &ok
-    );
+        );
 
     // If user pressed OK
     if (ok)
     {
+
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
         jsonObj.insert("account_type", selectedAccountType);
@@ -211,7 +279,8 @@ void MainInterface::handleDepositBtn()
         request.setRawHeader("Authorization", myToken);
 
         manager = new QNetworkAccessManager(this);
-        connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::addDeposit);
+        connect(manager, &QNetworkAccessManager::finished,
+                this, &MainInterface::addDeposit);
 
         reply = manager->post(request, QJsonDocument(jsonObj).toJson());
     }
@@ -223,6 +292,7 @@ void MainInterface::handleDepositBtn()
 
 void MainInterface::addDeposit(QNetworkReply *reply)
 {
+
     response_data = reply->readAll();
     qDebug() << response_data;
 
@@ -250,7 +320,7 @@ void MainInterface::handleWithdrawBtn()
     QPushButton *btn100 = msgBox.addButton("100 €", QMessageBox::ActionRole);
     QPushButton *btn200 = msgBox.addButton("200 €", QMessageBox::ActionRole);
     QPushButton *btnOther = msgBox.addButton("Other", QMessageBox::ActionRole);
-    QPushButton *btnCancel = msgBox.addButton(QMessageBox::Cancel);
+    //QPushButton *btnCancel = msgBox.addButton(QMessageBox::Cancel);
 
     msgBox.exec();
 
@@ -307,10 +377,108 @@ void MainInterface::addWithdraw(QNetworkReply *reply)
     manager->deleteLater();
 }
 
+
 void MainInterface::handleTransferBtn()
 {
-    qDebug() << "Transfer button clicked.";
+    qDebug()<<"transfer button clicked";
+
+    bool ok;
+    int fromAccount  = QInputDialog::getInt(
+        this,
+        tr("Send from accout:"),
+        tr("Account number:"), 0, 0, 100, 1, &ok);
+
+    qDebug()<<"asks account number";
+
+    int toAccount  = QInputDialog::getInt(
+        this,
+        tr("Send to account: "),
+        tr("Account number:"), 0, 0, 100, 1, &ok);
+
+    qDebug()<<"asks account number";
+
+
+    //Meri SOURCE: https://doc.qt.io/qt-6/qinputdialog.html#getInt
+
+    double amount = QInputDialog::getDouble(
+        this,
+        "Enter Deposit Amount",
+        "Amount (€):",
+        0,     // default value
+        0,     // min value
+        10000, // max value
+        2,     // decimals
+        &ok
+        );
+    qDebug()<<"asks transfer sum";
+
+
+    // If user pressed OK
+    if (ok)
+    {
+
+        QJsonObject jsonObj;
+        jsonObj.insert("rfid_code", cardNum);
+        jsonObj.insert("from_account_id", fromAccount);
+        jsonObj.insert("to_account_id", toAccount);
+        jsonObj.insert("amount", amount);
+
+        QString site_url = "http://localhost:3000/transfer";
+        /*
+----------------------------------------
+yläpuolella olevalle riville pitää tehdä backendiin tarvittavat routesit ja modelit jossa varsinainen taika tapahtuu. Edit: done.
+________________________________________
+*/
+        QNetworkRequest request(site_url);
+        request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+        QByteArray myToken = webToken;
+        request.setRawHeader("Authorization", myToken);
+
+        manager = new QNetworkAccessManager(this);
+        connect(manager, &QNetworkAccessManager::finished,
+                this, &MainInterface::addTransfer);
+        /*
+----------------------------------------
+yläpuolella olevalle riville pitää addDeopsit tilalle laittaa jotain transferiin liittyvää. edit: done.
+________________________________________
+*/
+        reply = manager->post(request, QJsonDocument(jsonObj).toJson());
+    }
+    else
+    {
+        qDebug() << "User canceled transfer.";
+    }
 }
+
+/*
+----------------------------------------
+seuraava on vielä vähän vaiheessa...
+________________________________________
+*/
+
+void MainInterface::addTransfer(QNetworkReply *reply)
+{
+
+    response_data = reply->readAll();
+    qDebug() << response_data;
+
+    QJsonDocument doc = QJsonDocument::fromJson(response_data);
+    QString message = doc.object().value("message").toString();
+
+    QMessageBox::information(this, "Transfer Status", message);
+
+    reply->deleteLater();
+    manager->deleteLater();
+}
+
+
+
+
+
+
+
+
 
 void MainInterface::handleLogOutBtn()
 {
@@ -341,6 +509,8 @@ void MainInterface::handleName(QNetworkReply *reply)
     reply->deleteLater();
     manager->deleteLater();
 }
+
+
 
 
 
