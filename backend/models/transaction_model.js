@@ -94,6 +94,15 @@ getByRFID(rfid_code, callback) {
         );
     },
 
+    //add transaction with all needed data
+    addTransaction(account_id, card_id, transaction_type, summa, customer_id, callback){
+        return db.query(
+            `INSERT INTO transaction (account_id, card_id, transaction_type, summa, customer_id, date)
+            VALUES (?, ?, ?, ?, ?, NOW())`,
+            [account_id, card_id, transaction_type, summa, customer_id], callback
+        );
+    },
+
     // Update an existing transaction
     update(id, updatedTransaction, callback) {
         db.query(

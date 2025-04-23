@@ -52,3 +52,11 @@ DEPENDPATH += $$PWD/RFID_DLL
 
 win32:CONFIG(release, debug|release): LIBS += -L$$PWD/pankkiautomaatti/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/release/ -lRFID_DLL
 else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/pankkiautomaatti/RFID_DLL/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/debug/ -lRFID_DLL
+
+
+win32:CONFIG(release, debug|release): LIBS += -L$$PWD/RFID_DLL/build/Qt_6_8_2_macos-Debug/release/ -lRFID_DLL.1.0.0
+else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/RFID_DLL/build/Qt_6_8_2_macos-Debug/debug/ -lRFID_DLL.1.0.0
+else:macx: LIBS += -L$$PWD/RFID_DLL/build/Qt_6_8_2_macos-Debug/ -lRFID_DLL.1.0.0
+
+INCLUDEPATH += $$PWD/RFID_DLL
+DEPENDPATH += $$PWD/RFID_DLL

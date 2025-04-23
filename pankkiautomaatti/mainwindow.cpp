@@ -123,8 +123,6 @@ void MainWindow::handlePinuiTimeOut()
 
 void MainWindow::handleSignal(QString st)
 {
-
-
     connect(rfid,&rfidui::sendSignalToExe,
             this, &MainWindow::handleSignal); // handlaa kortin numeron lineEdittiin
 
@@ -220,11 +218,14 @@ void MainWindow::loginSlot(QNetworkReply *reply)
     objMainInterface->setCardNum(ui->cardNum->text());
     objMainInterface->setWebToken(token);
     objMainInterface->open(); // Should i use show, open or exec (?)
+    objMainInterface->getOwnerName();
+    // objMainInterface->getCardType();
     // this->hide();
 
     ui->cardNum->clear();
     ui->pinNum->clear();
     ui->attemptsLeft->clear();
+
 
     reply->deleteLater();
     manager->deleteLater();
@@ -247,6 +248,9 @@ void MainWindow::updateAttemptsDisplay()
 {
     rfid->openPort();
     rfid->show();
+}
+
 
 }*/ //Tämä poistunut käytöstä viime viikon aikana -meri 070425-1106
+
 

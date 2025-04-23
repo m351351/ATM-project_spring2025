@@ -32,7 +32,6 @@ router.get('/:rfid_code', function (request, response) {
 
             
         }
-
         else if (!result) {  // Check if result is null or empty
             console.log("meri debug backend 31",result);
 

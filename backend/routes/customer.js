@@ -27,8 +27,8 @@ router.get('/:id', function (request, response) {
 });
 
 // Get customer name 
-router.get('/name/:name', function(request, response){
-    customer.getByName(request.params.id, function(err, result){
+router.get('/name/:id', function(request, response){
+    customer.getName(request.params.id, function(err, result){
         if(err){
             response.status(500).json({error: err.message});
         }

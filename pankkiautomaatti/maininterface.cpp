@@ -40,7 +40,6 @@ MainInterface::MainInterface(QWidget *parent)
 
     connect(ui->typeBox, &QComboBox::activated,
             this, &MainInterface::handleTypeBox);
-
 }
 
 MainInterface::~MainInterface()
@@ -61,12 +60,67 @@ void MainInterface::setCardNum(const QString &newCardNum)
 {
     cardNum = newCardNum;
     ui->cardNumLabel->setText(cardNum);
-    // ui->nameLabel->setText();
+}
+
+
+void MainInterface::setOwnerName(const QString &newOwnerName)
+{
+    ownerName = newOwnerName;
+    qDebug() << "Owner name set: " << ownerName;
+    ui->nameLabel->setText(ownerName);
 }
 
 // handle depit button ja handle credit button
 // sisälle bool jos painettu = true / false
 // creditille ja debitille omat boolit "credit valittu" tai "depit valittu"
+
+
+void MainInterface::getOwnerName()
+{
+    qDebug() << "Getting owner's name.";
+
+    QString site_url = "http://localhost:3000/customer/name/"+cardNum;
+    QNetworkRequest request((site_url));
+
+    QByteArray myToken=webToken;
+    qDebug() << "Using token: " << myToken;
+    request.setRawHeader("Authorization",(myToken));
+
+    manager = new QNetworkAccessManager(this);
+
+    connect(manager, &QNetworkAccessManager::finished, this, &MainInterface::handleName);
+
+    reply = manager->get(request);
+}
+
+/* void MainInterface::getCardType()
+{
+    qDebug() << "Fetching card type for: " << cardNum;
+    QString site_url = "http://localhost:3000/card/type/"+cardNum;
+    QNetworkRequest request((site_url));
+
+    QByteArray myToken=webToken;
+    qDebug() << "Using token****: " << myToken;
+    request.setRawHeader("Authorization",(myToken));
+
+
+    manager = new QNetworkAccessManager(this);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::handleCardType);
+
+    reply = manager->get(request);
+}*/
+
+/* void MainInterface::setCardType(const QString &type)
+{
+    if (type == "debit") {
+        ui->typeBox->setCurrentText("Debit");
+        ui->typeBox->setEnabled(false); // Disable selection if only debit
+    } else if (type == "credit") {
+        ui->typeBox->setCurrentText("Credit");
+        ui->typeBox->setEnabled(false); // Disable selection if only credit
+    }
+}*/
 
 
 
@@ -116,27 +170,21 @@ void MainInterface::handleTransactionsBtn()
 
     QString site_url="http://localhost:3000/transaction/"+cardNum;
     QNetworkRequest request(site_url);
-    qDebug() << "Meri debug 1" << cardNum << site_url;
+
     QByteArray myToken=webToken;
     request.setRawHeader(QByteArray("Authorization"),(myToken));
-    qDebug() << "Meri debug 2" << myToken;
-
 
     manager = new QNetworkAccessManager(this);
-    qDebug() << "Meri debug 3" << manager;
 
     connect(manager, &QNetworkAccessManager::finished,
             this, &MainInterface::getTransactions);
-    qDebug() << "Meri debug 4: connect";
 
     reply = manager->get(request);
-    qDebug() << "Meri debug 5" << reply;
-
 }
 
 /*void MainInterface::getTransactions(QNetworkReply *reply)
 {
-    QByteArray response_data=reply->readAll();
+    //QByteArray response_data=reply->readAll();
     qDebug() << "DATA: " << response_data;
     qDebug() << "Meri debug 6";
 
@@ -165,12 +213,13 @@ void MainInterface::handleTransactionsBtn()
         msgBox.setText("Your 10 latest transactions are: "+transactions);
         msgBox.exec();
     }
-    reply->deleteLater();
+    //reply->deleteLater();
     manager->deleteLater();
 }*/
 
 void MainInterface::getTransactions(QNetworkReply *reply)
-{    qDebug() << "Meri debug 6";
+{
+    qDebug() << "Meri debug 6";
 
     QByteArray response_data = reply->readAll();
     qDebug() << "Meri debug 7";
@@ -302,7 +351,7 @@ void MainInterface::handleWithdrawBtn()
     QPushButton *btn100 = msgBox.addButton("100 €", QMessageBox::ActionRole);
     QPushButton *btn200 = msgBox.addButton("200 €", QMessageBox::ActionRole);
     QPushButton *btnOther = msgBox.addButton("Other", QMessageBox::ActionRole);
-    QPushButton *btnCancel = msgBox.addButton(QMessageBox::Cancel);
+    //QPushButton *btnCancel = msgBox.addButton(QMessageBox::Cancel);
 
     msgBox.exec();
 
@@ -358,13 +407,6 @@ void MainInterface::addWithdraw(QNetworkReply *reply)
     reply->deleteLater();
     manager->deleteLater();
 }
-
-
-
-
-
-
-
 
 
 void MainInterface::handleTransferBtn()
@@ -448,7 +490,6 @@ ________________________________________
 
 void MainInterface::addTransfer(QNetworkReply *reply)
 {
-
     response_data = reply->readAll();
     qDebug() << response_data;
 
@@ -462,13 +503,6 @@ void MainInterface::addTransfer(QNetworkReply *reply)
 }
 
 
-
-
-
-
-
-
-
 void MainInterface::handleLogOutBtn()
 {
     qDebug() << "Log out button clicked";
@@ -476,12 +510,45 @@ void MainInterface::handleLogOutBtn()
     close();
 }
 
+
 void MainInterface::handleTypeBox(int luku)
 {
     selectedAccountType = ui->typeBox->itemText(luku).toLower(); // debit or credit
     qDebug() << "Type Box works, Debit = 0 and Credit = 1. User chose: " << luku;
     qDebug() << "Selected account type: " << selectedAccountType;
 }
+
+void MainInterface::handleName(QNetworkReply *reply)
+{
+    response_data = reply->readAll();
+    qDebug() << "Owner name response: " << response_data;
+
+    QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    QJsonObject obj = json_doc.object();
+    QString name = obj.value("Owner").toString();
+    qDebug()<<"Fetched name:" << name;
+
+    setOwnerName(name);
+
+    reply->deleteLater();
+    manager->deleteLater();
+}
+
+/*void MainInterface::handleCardType(QNetworkReply *reply)
+{
+    response_data = reply->readAll();
+    qDebug() << "Card Type DATA: " << response_data;
+
+    QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    QJsonObject obj = json_doc.object();
+    QString cardType = obj.value("account_types").toString();
+    qDebug() << "Card type received: " << cardType;
+
+    setCardType(cardType);
+
+    reply->deleteLater();
+    manager->deleteLater();
+}*/
 
 
 

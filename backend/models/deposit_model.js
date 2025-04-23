@@ -1,11 +1,9 @@
-
-
 const db = require('../database.js');
-const transaction = require('./transaction_model'); // Don't forget to include this if not already!
+const transaction = require('./transaction_model'); 
 
-const deposit = {
+/*const deposit = {
     // Add a new deposit
-    addDeposit(rfid_code, amount, callback) {
+    addDeposit(rfid_code, account_type, amount, callback) {
         // Step 1: Get account_id, card_id, and customer_id based on the rfid_code
         db.query(
             `SELECT a.account_id, a.balance, c.card_id, c.customer_id
@@ -25,8 +23,9 @@ const deposit = {
 
                 // Step 2: Update the balance for deposit
                 db.query(
-                    `UPDATE account SET balance = balance + ? WHERE account_id = ?`,
-                    [amount, account_id],
+                    `UPDATE account SET balance = balance + ? 
+                    WHERE account_id = ? AND account_type = ?`,
+                    [amount, account_id, account_type],
                     function (err, result) {
                         if (err) return callback(err);
 
@@ -37,6 +36,30 @@ const deposit = {
             }
         );
     }
-};
+};*/
+
+const deposit = {
+    // Add a new deposit
+    addDeposit(rfid_code, account_type, amount, callback) {
+        console.log("Deposit request received: ", { rfid_code, account_type, amount });
+    
+        return db.query(
+            `UPDATE account 
+             JOIN (
+                 SELECT account.account_id 
+                 FROM card
+                 JOIN cardaccount ON card.card_id = cardaccount.card_id
+                 JOIN account ON cardaccount.account_id = account.account_id
+                 WHERE card.rfid_code = ? AND account.account_type = ?
+             ) AS derived_account 
+             ON account.account_id = derived_account.account_id
+             SET account.balance = account.balance + ?`,
+            [rfid_code, account_type, amount],
+            callback
+        );
+    }    
+}
+
 
 module.exports = deposit;
+

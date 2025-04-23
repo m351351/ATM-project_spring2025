@@ -24,6 +24,22 @@ router.get('/:card_id', function (request, response) {
     });
 });
 
+// Get card type by RFID code
+router.get('/type/:rfid_code', function (request, response) {
+    card.getCardType(request.params.rfid_code, function (err, result) {
+        if (err) {
+            response.status(500).json(err);
+        } 
+        else {
+            if (result.length > 0) {
+                response.json({ type: result.map(r => r.account_type) });
+            } else {
+                response.status(404).json({ message: "Card not found." });
+            }
+        }
+    });
+});
+
 // Add a new card 
 router.post('/', function (request, response) {
     const { customer_id, pin_code, rfid_code } = request.body;

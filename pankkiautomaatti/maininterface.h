@@ -19,7 +19,11 @@ public:
 
     void setWebToken(const QByteArray &newWebtoken);
     void setCardNum(const QString &newCardNum);
+    void setOwnerName(const QString &newOwnerName);
+    void getOwnerName();
 
+    // void getCardType();
+    // void setCardType(const QString &type);
 
 private slots:
     void handleBalanceBtn();
@@ -42,6 +46,10 @@ private slots:
 
     void handleTypeBox(int luku);
 
+    void handleName(QNetworkReply *reply);
+
+    // void handleCardType (QNetworkReply *reply);
+
 
 
 private:
@@ -50,6 +58,7 @@ private:
 
     QString cardNum;
     QString pinNum;
+    QString ownerName;
 
     QNetworkAccessManager *manager;
     QNetworkReply *reply;

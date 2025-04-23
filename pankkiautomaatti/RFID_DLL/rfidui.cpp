@@ -39,7 +39,7 @@ bool rfidui::openPort()
         /*meri huomauttaa: Kokeilin ajaa kaikenlaiset pysäytykset jotta tää ei tulostuis kahdesti ja kun siinä onnistuin, mikään ei enää toiminut. Kuuluuko tämän sitten pyörähtää kaksi kertaa että kaikki toimii?? Jätin näin enkä kadu asiaa enempää*/
 
 
-        if(portInfo.manufacturer() == "Microsoft") {
+        if(portInfo.manufacturer() == "Olimex Ltd.") {
             port->setPortName(portInfo.portName());
         }
     }

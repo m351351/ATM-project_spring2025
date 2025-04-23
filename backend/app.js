@@ -17,10 +17,6 @@ var transactionRouter = require('./routes/transaction');
 var depositRouter = require('./routes/deposit');
 var balanceRouter = require('./routes/balance');
 var withdrawRouter = require('./routes/withdraw');
-
-// --------------------------------------
-// //meri harjottelee alla
-// --------------------------------------
 var transferRouter = require('./routes/transfer');
 
 
@@ -51,11 +47,6 @@ app.use('/transaction', transactionRouter);
 app.use('/deposit', depositRouter);
 app.use('/balance', balanceRouter);
 app.use('/withdraw', withdrawRouter);
-
-
-// --------------------------------------
-// //meri harjottelee alla
-// --------------------------------------
 app.use('/transfer', transferRouter);
 
 
