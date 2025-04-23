@@ -93,6 +93,37 @@ void MainInterface::getOwnerName()
     reply = manager->get(request);
 }
 
+/* void MainInterface::getCardType()
+{
+    qDebug() << "Fetching card type for: " << cardNum;
+    QString site_url = "http://localhost:3000/card/type/"+cardNum;
+    QNetworkRequest request((site_url));
+
+    QByteArray myToken=webToken;
+    qDebug() << "Using token****: " << myToken;
+    request.setRawHeader("Authorization",(myToken));
+
+
+    manager = new QNetworkAccessManager(this);
+    connect(manager, &QNetworkAccessManager::finished,
+            this, &MainInterface::handleCardType);
+
+    reply = manager->get(request);
+}*/
+
+/* void MainInterface::setCardType(const QString &type)
+{
+    if (type == "debit") {
+        ui->typeBox->setCurrentText("Debit");
+        ui->typeBox->setEnabled(false); // Disable selection if only debit
+    } else if (type == "credit") {
+        ui->typeBox->setCurrentText("Credit");
+        ui->typeBox->setEnabled(false); // Disable selection if only credit
+    }
+}*/
+
+
+
 void MainInterface::handleBalanceBtn()
 {
     qDebug() << "Balance button clicked.";
@@ -459,7 +490,6 @@ ________________________________________
 
 void MainInterface::addTransfer(QNetworkReply *reply)
 {
-
     response_data = reply->readAll();
     qDebug() << response_data;
 
@@ -473,19 +503,13 @@ void MainInterface::addTransfer(QNetworkReply *reply)
 }
 
 
-
-
-
-
-
-
-
 void MainInterface::handleLogOutBtn()
 {
     qDebug() << "Log out button clicked";
 
     close();
 }
+
 
 void MainInterface::handleTypeBox(int luku)
 {
@@ -509,6 +533,22 @@ void MainInterface::handleName(QNetworkReply *reply)
     reply->deleteLater();
     manager->deleteLater();
 }
+
+/*void MainInterface::handleCardType(QNetworkReply *reply)
+{
+    response_data = reply->readAll();
+    qDebug() << "Card Type DATA: " << response_data;
+
+    QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+    QJsonObject obj = json_doc.object();
+    QString cardType = obj.value("account_types").toString();
+    qDebug() << "Card type received: " << cardType;
+
+    setCardType(cardType);
+
+    reply->deleteLater();
+    manager->deleteLater();
+}*/
 
 
 

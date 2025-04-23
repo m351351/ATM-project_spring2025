@@ -15,7 +15,6 @@ RFID_DLL::~RFID_DLL()
 }
 
 
-
 /* void RFID_DLL::test()
 {
     qDebug()<<"RFID dll test funktio";

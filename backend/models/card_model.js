@@ -1,5 +1,6 @@
 const db = require('../database.js');
 const bcrypt = require('bcrypt'); //npm install
+const { get } = require('../routes/transfer.js');
 
 const card = {
     // Get all cards
@@ -10,6 +11,19 @@ const card = {
     // Get a card by ID
     getById(cardId, callback) {
         return db.query('SELECT * FROM card WHERE card_id = ?', [cardId], callback);
+    },
+
+    // Get card type by RFID code 
+    getCardType(rfid_code, callback) {
+        return db.query(
+            `SELECT account.account_type 
+             FROM card
+             JOIN cardaccount ON card.card_id = cardaccount.card_id
+             JOIN account ON cardaccount.account_id = account.account_id
+             WHERE card.rfid_code = ?`,
+            [rfid_code],
+            callback
+        );
     },
 
     // Add a new card

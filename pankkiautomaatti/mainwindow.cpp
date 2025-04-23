@@ -219,6 +219,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
     objMainInterface->setWebToken(token);
     objMainInterface->open(); // Should i use show, open or exec (?)
     objMainInterface->getOwnerName();
+    // objMainInterface->getCardType();
     // this->hide();
 
     ui->cardNum->clear();
