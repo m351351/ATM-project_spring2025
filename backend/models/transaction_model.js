@@ -34,8 +34,7 @@ const transaction = {
        `SELECT * FROM transaction 
         JOIN card ON card.card_id = transaction.card_id
         WHERE rfid_code = ?
-        ORDER BY transaction.date DESC
-         LIMIT 10`, 
+        ORDER BY transaction.date DESC`, 
 
         [rfid_code], 
         function (err, result) {
@@ -60,8 +59,7 @@ getByRFID(rfid_code, callback) {
          JOIN cardaccount ON transaction.account_id = cardaccount.account_id
          JOIN card ON card.card_id = cardaccount.card_id
          WHERE card.rfid_code = ?
-         ORDER BY transaction.date DESC
-         LIMIT 10`, 
+         ORDER BY transaction.date DESC`, 
         [rfid_code], 
         function(err, result) {
             if (err) {

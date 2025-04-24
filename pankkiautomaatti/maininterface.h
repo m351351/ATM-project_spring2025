@@ -22,8 +22,8 @@ public:
     void setOwnerName(const QString &newOwnerName);
     void getOwnerName();
 
-    // void getCardType();
-    // void setCardType(const QString &type);
+    void getCardType();
+    void setCardType(const QString &type);
 
 private slots:
     void handleBalanceBtn();
@@ -48,7 +48,7 @@ private slots:
 
     void handleName(QNetworkReply *reply);
 
-    // void handleCardType (QNetworkReply *reply);
+    void handleCardType (QNetworkReply *reply);
 
 
 
@@ -65,7 +65,7 @@ private:
     QByteArray response_data;
     QMessageBox objMessageBox;
 
-    QString selectedAccountType = "debit"; // default
+    QString accountType;
     };
 
 #endif // MAININTERFACE_H
