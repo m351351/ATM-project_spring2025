@@ -93,7 +93,7 @@ void MainInterface::getOwnerName()
     reply = manager->get(request);
 }
 
-/* void MainInterface::getCardType()
+void MainInterface::getCardType()
 {
     qDebug() << "Fetching card type for: " << cardNum;
     QString site_url = "http://localhost:3000/card/type/"+cardNum;
@@ -109,9 +109,9 @@ void MainInterface::getOwnerName()
             this, &MainInterface::handleCardType);
 
     reply = manager->get(request);
-}*/
+}
 
-/* void MainInterface::setCardType(const QString &type)
+void MainInterface::setCardType(const QString &type)
 {
     if (type == "debit") {
         ui->typeBox->setCurrentText("Debit");
@@ -120,7 +120,7 @@ void MainInterface::getOwnerName()
         ui->typeBox->setCurrentText("Credit");
         ui->typeBox->setEnabled(false); // Disable selection if only credit
     }
-}*/
+}
 
 
 
@@ -129,7 +129,7 @@ void MainInterface::handleBalanceBtn()
     qDebug() << "Balance button clicked.";
 
 
-    QString site_url="http://localhost:3000/balance/"+cardNum+"/"+selectedAccountType;
+    QString site_url="http://localhost:3000/balance/"+cardNum+"/"+accountType;
     QNetworkRequest request(site_url);
 
     QByteArray myToken=webToken;
@@ -232,43 +232,94 @@ void MainInterface::getTransactions(QNetworkReply *reply)
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
     //meri SOURCE: https://doc.qt.io/qt-6/qjsondocument.html#fromJson
 
-    qDebug() << "Meri debug umphteenth";
+    /* qDebug() << "Meri debug umphteenth";
     qDebug() << "Parsed JSON is array:" << json_doc.isArray();
     qDebug() << "Parsed JSON is object:" << json_doc.isObject();
-    qDebug().noquote() << "JSON string:" << QString(response_data);
+    qDebug().noquote() << "JSON string:" << QString(response_data);*/
 
 
     if (!json_doc.isNull() && json_doc.isArray()) {
         QJsonArray json_array = json_doc.array();
-        QString transactions;
-        qDebug() << "Meri debug 9";
+        int total = json_array.size();
+        int index = 0; // Start from the beginning
 
-        for (int i = 0; i < 10; ++i) {
-            QJsonObject obj = json_array.at(i).toObject();
-qDebug() << "Meri debug ruletti pyorii 10";
-            QString rawDate = obj.value("date").toString();
-            QDateTime dateTime = QDateTime::fromString(rawDate, Qt::ISODate);
-            QString formattedDate = dateTime.toString("dd/MM/yyyy - hh:mm");
+            auto printTenTransactions = [&](int startIndex) -> QString {
+                QString transactions;
+                int endIndex = qMin(startIndex + 10, total);
 
-            QString transaction = QString("Date: %1 \n Type: %2 \n Summa: %3 euros \n")
-                                      .arg(formattedDate)
-                                      .arg(obj.value("transaction_type").toString())
-                                      .arg(obj.value("summa").toString());
-            transactions += transaction + "\n";
+                for (int i = startIndex; i < endIndex; i++){
+                    QJsonObject obj = json_array.at(i).toObject();
+                    qDebug() << "Meri debug ruletti pyorii 10";
+                    QString rawDate = obj.value("date").toString();
+                    QDateTime dateTime = QDateTime::fromString(rawDate, Qt::ISODate);
+                    QString formattedDate = dateTime.toString("dd/MM/yyyy - hh:mm");
+
+                    QString transaction = QString("Date: %1 \n Type: %2 \n Summa: %3 euros \n")
+                                              .arg(formattedDate)
+                                              .arg(obj.value("transaction_type").toString())
+                                              .arg(obj.value("summa").toString());
+                    transactions += transaction + "\n";
+                }
+                return transactions;
+            };
+
+            while (index < total) {
+                QMessageBox msgBox;
+                msgBox.setWindowTitle("Transactions");
+                msgBox.setText("Your transactions:\n\n" + printTenTransactions(index));
+
+                QPushButton *btnMoreTransactions = nullptr;
+                if (index + 10 < total) {
+                    btnMoreTransactions = msgBox.addButton("Previous transactions", QMessageBox::ActionRole);
+                }
+                msgBox.addButton(QMessageBox::Ok);
+
+                msgBox.exec();
+
+                if(btnMoreTransactions && msgBox.clickedButton() == btnMoreTransactions) {
+                    index += 10;
+                }
+                else {
+                    break;
+                }
         }
+
+        /* qDebug() << "Meri debug 9";
+
+        void printTenTransactions();
+
+        void printTenTransactions {
+            for (int i = 0; i < 10; ++i) {
+                QJsonObject obj = json_array.at(i).toObject();
+                qDebug() << "Meri debug ruletti pyorii 10";
+                QString rawDate = obj.value("date").toString();
+                QDateTime dateTime = QDateTime::fromString(rawDate, Qt::ISODate);
+                QString formattedDate = dateTime.toString("dd/MM/yyyy - hh:mm");
+
+                QString transaction = QString("Date: %1 \n Type: %2 \n Summa: %3 euros \n")
+                                          .arg(formattedDate)
+                                          .arg(obj.value("transaction_type").toString())
+                                          .arg(obj.value("summa").toString());
+                transactions += transaction + "\n";
+            }
+        }
+
 
         QMessageBox msgBox;
         qDebug() << "Meri debug 11";
         msgBox.setText("Your 10 latest transactions are:\n" + transactions);
-        msgBox.exec();
-    }
+        QPushButton *btnMoreTransactions = msgBox.addButton("Previous transactions", QMessageBox::ActionRole);
 
+        msgBox.exec();
+
+        if (msgBox.clickedButton() == btnMoreTransactions)*/
+    }
     else {
         // If the result is not an array, show the message (most likely no transactions)
         QJsonObject obj = json_doc.object();
         QString message = obj.value("message").toString();
-qDebug() << "Meri debug 12";
-        QMessageBox::information(this, "Transactions", message.isEmpty() ? "No transactions found QTQTQTQTQTQTQTQTQTQTQ." : message);
+        qDebug() << "Meri debug 12";
+        QMessageBox::information(this, "Transactions", message.isEmpty() ? "No transactions found (QT)." : message);
     }
 
     reply->deleteLater();
@@ -299,7 +350,7 @@ void MainInterface::handleDepositBtn()
 
         QJsonObject jsonObj;
         jsonObj.insert("rfid_code", cardNum);
-        jsonObj.insert("account_type", selectedAccountType);
+        jsonObj.insert("account_type", accountType);
         jsonObj.insert("amount", amount);
 
         QString site_url = "http://localhost:3000/deposit";
@@ -378,7 +429,7 @@ void MainInterface::handleWithdrawBtn()
 
     QJsonObject jsonObj;
     jsonObj.insert("rfid_code", cardNum);
-    jsonObj.insert("account_type", selectedAccountType);
+    jsonObj.insert("account_type", accountType);
     jsonObj.insert("amount", amount);
 
     QString site_url = "http://localhost:3000/withdraw";
@@ -513,9 +564,9 @@ void MainInterface::handleLogOutBtn()
 
 void MainInterface::handleTypeBox(int luku)
 {
-    selectedAccountType = ui->typeBox->itemText(luku).toLower(); // debit or credit
+    accountType = ui->typeBox->itemText(luku).toLower(); // debit or credit
     qDebug() << "Type Box works, Debit = 0 and Credit = 1. User chose: " << luku;
-    qDebug() << "Selected account type: " << selectedAccountType;
+    qDebug() << "Selected account type: " << accountType;
 }
 
 void MainInterface::handleName(QNetworkReply *reply)
@@ -534,22 +585,54 @@ void MainInterface::handleName(QNetworkReply *reply)
     manager->deleteLater();
 }
 
-/*void MainInterface::handleCardType(QNetworkReply *reply)
+void MainInterface::handleCardType(QNetworkReply *reply)
 {
     response_data = reply->readAll();
     qDebug() << "Card Type DATA: " << response_data;
 
     QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
     QJsonObject obj = json_doc.object();
-    QString cardType = obj.value("account_types").toString();
-    qDebug() << "Card type received: " << cardType;
 
-    setCardType(cardType);
+    QStringList typeList;
+    QJsonValue typeValue = obj.value("type");
+
+    if (typeValue.isArray()){
+        QJsonArray typeArray = typeValue.toArray();
+        for (const QJsonValue &value : typeArray) {
+                typeList.append(value.toString());
+            }
+    }
+    else {
+        typeList.append(typeValue.toString());
+    }
+
+    //QString cardType = obj.value("type").toString();
+    qDebug() << "Card type received: " << typeList;
+
+    if (typeList.contains("credit") && typeList.contains("debit")) {
+        ui->typeBox->setEnabled(true); // Allow user to choose
+        ui->typeBox->setCurrentText("Debit"); // Default debit
+        accountType = "debit";
+    }
+    else if (typeList.contains("credit")){
+        ui->typeBox->setCurrentText("Credit");
+        ui->typeBox->setEnabled(false);
+        accountType = "credit";
+    }
+    else if (typeList.contains("debit")){
+        ui->typeBox->setCurrentText("Debit");
+        ui->typeBox->setEnabled(false);
+        accountType = "debit";
+    }
+    else {
+        qDebug() << "Unknown card type received.";
+    }
+
+    //setCardType(cardType);
 
     reply->deleteLater();
     manager->deleteLater();
-}*/
-
+}
 
 
 
